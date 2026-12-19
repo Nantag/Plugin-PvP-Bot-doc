@@ -96,6 +96,8 @@
 <li><b>A random install id.</b> Made up the first time PvpBot starts and kept in <code>plugins/PvpBot/telemetry-id.txt</code>, so one server isn't counted twice. Delete the file for a new one.</li>
 <li><b>The edition and versions:</b> Paper, Spigot or Fabric, the Minecraft version and the PvpBot version.</li>
 <li><b>How many bots and real players are online.</b> Only the counts.</li>
+<li><b>What bots did, as counts:</b> kills, deaths, damage dealt and taken, bots spawned, totems popped, cobwebs placed, mace smashes, golden and enchanted golden apples eaten, potions used, and factions created.</li>
+<li><b>Which <code>/pvpbot</code> commands are used:</b> only the command words, like <code>pvpbot spawn</code> or <code>pvpbot faction create</code>, never what comes after them, so no bot, player or faction names.</li>
 <li><b>The fights since the last report</b> that had a bot on at least one side: who killed whom and with what (sword, mace, bow…). Bots appear by name, since the plugin makes those names up. Real players are always just "a player".</li>
 </ul>
 <p>Other sites can show these numbers too: <code>https://pvpbot-telemetry.nantag.workers.dev/v1/summary</code> gives them as JSON.</p>
@@ -106,7 +108,7 @@
 <li>No server name, address, MOTD, world names or coordinates.</li>
 <li>No IP addresses are stored. The collector uses a hashed, daily-changing form of the sender's address for an hour, only to stop one machine from flooding the feed.</li>
 </ul>
-<p>Only totals are kept: kills today, kills counted, and the most bots and servers seen at once. The last 60 kills stay in memory for the feed, and no report is stored.</p>
+<p>Only totals are kept: the counts above, kills today, how many different servers have reported, and the most bots and servers seen at once. The last 60 kills stay in memory for the feed, and no report is stored.</p>
 
 <h2 id="turning-it-off">Turning it off<a class="anchor" href="#turning-it-off" aria-hidden="true">#</a></h2>
 <p>In <code>config.yml</code> (Fabric: <code>config/pvpbot/config.yml</code>):</p>
