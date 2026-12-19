@@ -283,12 +283,16 @@ def page_html(p, pages, body, toc):
 <script src="assets/data.js?v={VERSION}"></script>
 <script src="assets/app.js?v={VERSION}"></script>
 <script src="assets/fx.js?v={VERSION}"></script>
+<script>window.PVPBOT_TELEMETRY = {json.dumps(TELEMETRY)};</script>
+<script src="assets/live.js?v={VERSION}"></script>
 </body>
 </html>
 """
 
 
-VERSION = "20261219c"
+VERSION = "20261219d"
+# The telemetry Worker (pvpbot-telemetry). Blank: no live panel, the hero keeps its made-up feed.
+TELEMETRY = ""
 
 
 def main():

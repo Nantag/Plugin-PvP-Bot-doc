@@ -1,0 +1,46 @@
+---
+title: Live stats and telemetry
+section: Help
+order: 23
+new: true
+lead: The kill feed on the side of every page is real: fights from servers running PvpBot, as they happen. Here is what PvpBot sends for it, and how to turn it off.
+---
+<p class="status"><a class="badge" href="next-update.html">Next update</a> Telemetry ships with the next PvpBot release.</p>
+
+<h2>Right now</h2>
+<div class="stats live-page">
+<div class="stat"><b data-live="servers">–</b><span>servers online</span></div>
+<div class="stat"><b data-live="bots">–</b><span>bots online</span></div>
+<div class="stat"><b data-live="players">–</b><span>players fighting them</span></div>
+<div class="stat"><b data-live="killsToday">–</b><span>kills today</span></div>
+<div class="stat"><b data-live="killsTotal">–</b><span>kills counted</span></div>
+<div class="stat"><b data-live="peakBots">–</b><span>most bots at once</span></div>
+</div>
+<p>Editions online: <span id="live-editions">–</span></p>
+
+<h3>How bots killed today</h3>
+<div class="live-weapons" id="live-weapons"><p class="live-empty">Loading…</p></div>
+
+<h2>What PvpBot sends</h2>
+<p>Every 30 seconds, a server with telemetry on sends one small report:</p>
+<ul>
+<li><b>A random install id.</b> Made up the first time PvpBot starts and kept in <code>plugins/PvpBot/telemetry-id.txt</code>, so one server isn't counted twice. Delete the file for a new one.</li>
+<li><b>The edition and versions:</b> Paper, Spigot or Fabric, the Minecraft version and the PvpBot version.</li>
+<li><b>How many bots and real players are online.</b> Only the counts.</li>
+<li><b>The fights since the last report</b> that had a bot on at least one side: who killed whom and with what (sword, mace, bow…). Bots appear by name, since the plugin makes those names up. Real players are always just "a player".</li>
+</ul>
+
+<h2>What it never sends</h2>
+<ul>
+<li>No player names, UUIDs or chat.</li>
+<li>No server name, address, MOTD, world names or coordinates.</li>
+<li>No IP addresses are stored. The collector uses a hashed, daily-changing form of the sender's address for an hour, only to stop one machine from flooding the feed.</li>
+</ul>
+<p>Only totals are kept: kills today, kills counted, and the most bots and servers seen at once. The last 60 kills stay in memory for the feed, and no report is stored.</p>
+
+<h2>Turning it off</h2>
+<p>In <code>config.yml</code> (Fabric: <code>config/pvpbot/config.yml</code>):</p>
+<pre><code>plugin:
+  telemetry: false</code></pre>
+<p>Then restart the server. With it off, PvpBot sends nothing at all. The startup console says whether telemetry is on.</p>
+<p>The <a href="#" onclick="document.querySelector('.live-h').click();return false">live panel</a> on the site can be folded away with its header, and stays folded.</p>

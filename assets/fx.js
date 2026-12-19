@@ -519,7 +519,7 @@
       ["spear", '<path d="M3 21 17 7M17 7l4-4-1 5z"/>']
     ];
     var feedTick = function () {
-      if (document.hidden) return;
+      if (document.hidden || window.PVPBOT_LIVE_ON) return;
       var a = NAMES[(Math.random() * NAMES.length) | 0], b = a;
       while (b === a) b = NAMES[(Math.random() * NAMES.length) | 0];
       var w = W[(Math.random() * W.length) | 0];

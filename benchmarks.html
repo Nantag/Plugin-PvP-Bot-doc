@@ -12,8 +12,8 @@
 <meta property="og:title" content="Benchmarks · PvpBot docs">
 <meta property="og:description" content="How many bots a Paper 26.2 server can take, what they cost, and how the bots did in our fight tests.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261219c">
-<link rel="stylesheet" href="assets/fx.css?v=20261219c">
+<link rel="stylesheet" href="assets/style.css?v=20261219d">
+<link rel="stylesheet" href="assets/fx.css?v=20261219d">
 <script>var t='dark';try{t=localStorage.getItem('pvpbot-theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 </head>
 <body>
@@ -68,6 +68,7 @@
 <a href="arena.html">Arena, stats and debug view</a>
 <a href="spigot.html">Spigot edition</a>
 <a href="fabric.html">Fabric edition<span class="new" title="New in the next update"></span></a>
+<a href="telemetry.html">Live stats and telemetry<span class="new" title="New in the next update"></span></a>
 <a href="benchmarks.html" class="active">Benchmarks</a>
 </nav>
 <main class="content">
@@ -177,14 +178,16 @@ python pvpbot-paper/fighttest/fighttest.py            # fight tests</code></pre>
 <p>Each one sets up its own test server from an unpacked Paper install (<code>PAPER_HOME</code>), needs an
 <code>eula.txt</code> you've accepted (<code>EULA_FILE</code>), and saves its results in <code>.cache/</code>.</p>
 </article>
-<nav class="pager"><a class="prev" href="fabric.html"><small>← Previous</small>Fabric edition</a><span></span></nav>
+<nav class="pager"><a class="prev" href="telemetry.html"><small>← Previous</small>Live stats and telemetry</a><span></span></nav>
 <footer class="foot"><span>PvpBot · Paper, Spigot and Fabric · 1.21.11, 26.2, 26.3, 26.4</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
 </main>
 <aside class="toc"><h5>On this page</h5><a href="#setup">Setup</a><a href="#load">Load</a><a href="#long-fight">Long fight</a><a href="#fight-tests">Fight tests</a><a href="#how-many-bots-should-i-run">How many bots should I run?</a><a href="#running-them-yourself">Running them yourself</a></aside>
 </div>
-<script src="assets/search-index.js?v=20261219c"></script>
-<script src="assets/data.js?v=20261219c"></script>
-<script src="assets/app.js?v=20261219c"></script>
-<script src="assets/fx.js?v=20261219c"></script>
+<script src="assets/search-index.js?v=20261219d"></script>
+<script src="assets/data.js?v=20261219d"></script>
+<script src="assets/app.js?v=20261219d"></script>
+<script src="assets/fx.js?v=20261219d"></script>
+<script>window.PVPBOT_TELEMETRY = "";</script>
+<script src="assets/live.js?v=20261219d"></script>
 </body>
 </html>
