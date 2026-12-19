@@ -159,24 +159,4 @@
   }
   setInterval(function () { if (ws && ws.readyState === 1) ws.send("ping"); }, 25000);
   connect();
-
-  // ---- a friend's mod: stepan1411's PvP Bot, its own numbers, shown apart from PvpBot's -----------------
-  var friendLine = document.createElement("a");
-  friendLine.className = "live-friend";
-  friendLine.href = "telemetry.html#friends";
-  panel.querySelector(".live-body").appendChild(friendLine);
-  function friends() {
-    fetch(BASE + "/v1/friends").then(function (r) { return r.json(); }).then(function (d) {
-      var f = d && d.stepan;
-      if (!f) { friendLine.style.display = "none"; return; }
-      friendLine.style.display = "";
-      friendLine.innerHTML = "<span>Friends</span> stepan1411's PvP Bot · " + plural(f.serversOnline || 0, "server") + " · " + plural(f.botsOnline || 0, "bot");
-      document.querySelectorAll("[data-friend]").forEach(function (el) {
-        var k = el.getAttribute("data-friend");
-        if (typeof f[k] === "number") el.textContent = fmt(f[k]);
-      });
-    }).catch(function () { friendLine.style.display = "none"; });
-  }
-  friends();
-  setInterval(friends, 60000);
 })();

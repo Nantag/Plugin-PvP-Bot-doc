@@ -12,8 +12,8 @@
 <meta property="og:title" content="Live stats and telemetry · PvpBot docs">
 <meta property="og:description" content="The kill feed on the side of every page is real: fights from servers running PvpBot, as they happen. Here is what PvpBot sends for it, and how to turn it off.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261219e">
-<link rel="stylesheet" href="assets/fx.css?v=20261219e">
+<link rel="stylesheet" href="assets/style.css?v=20261219f">
+<link rel="stylesheet" href="assets/fx.css?v=20261219f">
 <script>var t='dark';try{t=localStorage.getItem('pvpbot-theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 </head>
 <body>
@@ -90,18 +90,6 @@
 <h3 id="how-bots-killed-today">How bots killed today<a class="anchor" href="#how-bots-killed-today" aria-hidden="true">#</a></h3>
 <div class="live-weapons" id="live-weapons"><p class="live-empty">Loading…</p></div>
 
-<h2 id="friends">Friends: stepan1411's PvP Bot<a class="anchor" href="#friends" aria-hidden="true">#</a></h2>
-<p>A different bot mod, made by a friend, with its own servers and its own public stats. These numbers are his, live from his stats site, and are not part of the PvpBot numbers above.</p>
-<div class="stats live-page friend">
-<div class="stat"><b data-friend="serversOnline">–</b><span>servers online</span></div>
-<div class="stat"><b data-friend="botsOnline">–</b><span>bots online</span></div>
-<div class="stat"><b data-friend="playersOnline">–</b><span>players online</span></div>
-<div class="stat"><b data-friend="uniqueServers">–</b><span>servers ever</span></div>
-<div class="stat"><b data-friend="botsSpawned">–</b><span>bots spawned</span></div>
-<div class="stat"><b data-friend="botsKilled">–</b><span>bots killed</span></div>
-</div>
-<p class="friend-src">Source: <a href="https://stats.stepan1411.site/api/pvpbot/stats" rel="noopener">stats.stepan1411.site</a>, refreshed every minute.</p>
-
 <h2 id="what-pvpbot-sends">What PvpBot sends<a class="anchor" href="#what-pvpbot-sends" aria-hidden="true">#</a></h2>
 <p>Every 30 seconds, a server with telemetry on sends one small report:</p>
 <ul>
@@ -110,6 +98,7 @@
 <li><b>How many bots and real players are online.</b> Only the counts.</li>
 <li><b>The fights since the last report</b> that had a bot on at least one side: who killed whom and with what (sword, mace, bow…). Bots appear by name, since the plugin makes those names up. Real players are always just "a player".</li>
 </ul>
+<p>Other sites can show these numbers too: <code>https://pvpbot-telemetry.nantag.workers.dev/v1/summary</code> gives them as JSON.</p>
 
 <h2 id="what-it-never-sends">What it never sends<a class="anchor" href="#what-it-never-sends" aria-hidden="true">#</a></h2>
 <ul>
@@ -129,13 +118,13 @@
 <nav class="pager"><a class="prev" href="fabric.html"><small>← Previous</small>Fabric edition</a><a class="next" href="benchmarks.html"><small>Next →</small>Benchmarks</a></nav>
 <footer class="foot"><span>PvpBot · Paper, Spigot and Fabric · 1.21.11, 26.2, 26.3, 26.4</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
 </main>
-<aside class="toc"><h5>On this page</h5><a href="#right-now">Right now</a><a href="#how-bots-killed-today" class="sub">How bots killed today</a><a href="#friends">Friends: stepan1411&#x27;s PvP Bot</a><a href="#what-pvpbot-sends">What PvpBot sends</a><a href="#what-it-never-sends">What it never sends</a><a href="#turning-it-off">Turning it off</a></aside>
+<aside class="toc"><h5>On this page</h5><a href="#right-now">Right now</a><a href="#how-bots-killed-today" class="sub">How bots killed today</a><a href="#what-pvpbot-sends">What PvpBot sends</a><a href="#what-it-never-sends">What it never sends</a><a href="#turning-it-off">Turning it off</a></aside>
 </div>
-<script src="assets/search-index.js?v=20261219e"></script>
-<script src="assets/data.js?v=20261219e"></script>
-<script src="assets/app.js?v=20261219e"></script>
-<script src="assets/fx.js?v=20261219e"></script>
+<script src="assets/search-index.js?v=20261219f"></script>
+<script src="assets/data.js?v=20261219f"></script>
+<script src="assets/app.js?v=20261219f"></script>
+<script src="assets/fx.js?v=20261219f"></script>
 <script>window.PVPBOT_TELEMETRY = "https://pvpbot-telemetry.nantag.workers.dev";</script>
-<script src="assets/live.js?v=20261219e"></script>
+<script src="assets/live.js?v=20261219f"></script>
 </body>
 </html>
