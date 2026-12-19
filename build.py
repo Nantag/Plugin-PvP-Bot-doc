@@ -247,6 +247,7 @@ def page_html(p, pages, body, toc):
 <meta property="og:description" content="{html.escape(desc)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/style.css?v={VERSION}">
+<link rel="stylesheet" href="assets/fx.css?v={VERSION}">
 {HEAD_SCRIPT}
 </head>
 <body{body_cls}>
@@ -261,12 +262,7 @@ def page_html(p, pages, body, toc):
     {top("whats-new", "What's new")}
     <a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Download</a>
   </nav>
-  <div class="search">
-    <span class="icon">{ICON_SEARCH}</span>
-    <input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
-    <kbd>/</kbd>
-    <div class="results" id="results"></div>
-  </div>
+  <button class="find" id="find" type="button" aria-label="Find a page, command or setting">{ICON_SEARCH}<span>Find pages, commands, settings</span><kbd>Ctrl K</kbd></button>
   <button class="icon-btn" id="theme" aria-label="Light or dark theme">{ICON_MOON}{ICON_SUN}</button>
 </header>
 <div class="layout">
@@ -286,12 +282,13 @@ def page_html(p, pages, body, toc):
 <script src="assets/search-index.js?v={VERSION}"></script>
 <script src="assets/data.js?v={VERSION}"></script>
 <script src="assets/app.js?v={VERSION}"></script>
+<script src="assets/fx.js?v={VERSION}"></script>
 </body>
 </html>
 """
 
 
-VERSION = "20261219"
+VERSION = "20261219c"
 
 
 def main():

@@ -12,7 +12,8 @@
 <meta property="og:title" content="PvpBot documentation">
 <meta property="og:description" content="AI-driven PvP bots for Paper, Spigot and Fabric servers.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261219">
+<link rel="stylesheet" href="assets/style.css?v=20261219c">
+<link rel="stylesheet" href="assets/fx.css?v=20261219c">
 <script>var t='dark';try{t=localStorage.getItem('pvpbot-theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 </head>
 <body class="home">
@@ -27,12 +28,7 @@
     <a href="whats-new.html">What's new</a>
     <a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Download</a>
   </nav>
-  <div class="search">
-    <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></span>
-    <input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
-    <kbd>/</kbd>
-    <div class="results" id="results"></div>
-  </div>
+  <button class="find" id="find" type="button" aria-label="Find a page, command or setting"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><span>Find pages, commands, settings</span><kbd>Ctrl K</kbd></button>
   <button class="icon-btn" id="theme" aria-label="Light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </header>
 <div class="layout">
@@ -131,6 +127,39 @@
   </div>
 </section>
 
+<section class="sec reveal">
+  <div class="sec-h">
+    <div><p class="kicker">Start here</p><h2 id="i-want-to">I want to…<a class="anchor" href="#i-want-to" aria-hidden="true">#</a></h2></div>
+    <p>The things people come here for, with the commands to do them. Press <kbd>Ctrl</kbd> <kbd>K</kbd> to find anything else.</p>
+  </div>
+  <div class="tasks">
+    <div class="task"><p class="task-q"><span>01</span>Fight a bot</p>
+<pre><code>/pvpbot spawn
+/pvpbot difficulty preset hard
+/pvpbot attack Kestrel Steve</code></pre><a class="more" href="quick-start.html">Quick start →</a></div>
+    <div class="task"><p class="task-q"><span>02</span>Make two teams fight</p>
+<pre><code>/pvpbot faction create red
+/pvpbot faction create blue
+/pvpbot spawn 5
+/pvpbot faction join red latest
+/pvpbot spawn 5
+/pvpbot faction join blue latest
+/pvpbot faction hostile red blue</code></pre><a class="more" href="factions.html">Factions →</a></div>
+    <div class="task"><p class="task-q"><span>03</span>Give bots gear</p>
+<pre><code>/pvpbot kit save netherite
+/pvpbot kit give netherite all</code></pre><a class="more" href="kits-and-presets.html">Kits and presets →</a></div>
+    <div class="task"><p class="task-q"><span>04</span>Fix a bot that won't fight</p>
+<pre><code>/pvpbot diagnose Kestrel
+/pvpbot diagnose Steve</code></pre><a class="more" href="troubleshooting.html">Troubleshooting →</a></div>
+    <div class="task"><p class="task-q"><span>05</span>Stage a battle</p>
+<pre><code>/pvpbot battle faction red shieldwall
+/pvpbot battle faction red advance</code></pre><a class="more" href="battles.html">Battles →</a></div>
+    <div class="task"><p class="task-q"><span>06</span>Change a setting</p>
+<pre><code>/pvpbot settings
+/pvpbot set skill 70</code></pre><a class="more" href="config-builder.html">Config builder →</a></div>
+  </div>
+</section>
+
 <section class="sec reveal" id="download">
   <div class="sec-h">
     <div><p class="kicker">Download</p><h2 id="pick-your-server">Pick your server<a class="anchor" href="#pick-your-server" aria-hidden="true">#</a></h2></div>
@@ -224,10 +253,11 @@
 <nav class="pager"><span></span><a class="next" href="installation.html"><small>Next →</small>Installation</a></nav>
 <footer class="foot"><span>PvpBot · Paper, Spigot and Fabric · 1.21.11, 26.2, 26.3, 26.4</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
 </main>
-<aside class="toc"><h5>On this page</h5><a href="#one-bot-a-whole-war">One bot, a whole war</a><a href="#pick-your-server">Pick your server</a><a href="#built-for-server-owners">Built for server owners</a><a href="#everything-page-by-page">Everything, page by page</a><a href="#spawn-your-first-bot-in-a-minute">Spawn your first bot in a minute</a></aside>
+<aside class="toc"><h5>On this page</h5><a href="#one-bot-a-whole-war">One bot, a whole war</a><a href="#i-want-to">I want to…</a><a href="#pick-your-server">Pick your server</a><a href="#built-for-server-owners">Built for server owners</a><a href="#everything-page-by-page">Everything, page by page</a><a href="#spawn-your-first-bot-in-a-minute">Spawn your first bot in a minute</a></aside>
 </div>
-<script src="assets/search-index.js?v=20261219"></script>
-<script src="assets/data.js?v=20261219"></script>
-<script src="assets/app.js?v=20261219"></script>
+<script src="assets/search-index.js?v=20261219c"></script>
+<script src="assets/data.js?v=20261219c"></script>
+<script src="assets/app.js?v=20261219c"></script>
+<script src="assets/fx.js?v=20261219c"></script>
 </body>
 </html>

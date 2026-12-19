@@ -38,7 +38,8 @@
 
   // ---- copy buttons ---------------------------------------------------------------------------
   function copyText(text, b) {
-    var label = b.textContent;
+    var label = b.getAttribute("data-label") || b.textContent;
+    b.setAttribute("data-label", label);
     var done = function () { b.textContent = "Copied"; b.classList.add("done"); setTimeout(function () { b.textContent = label; b.classList.remove("done"); }, 1200); };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
   }
@@ -283,7 +284,7 @@
     var notes = {
       paper: ["Drop it in <code>plugins/</code> and restart.", "The full feature set: every system on this site.", "Java 25 (Java 21 for 1.21.11)."],
       spigot: ["Drop it in <code>plugins/</code> and restart.", "The same bots without the Paper-only extras.", "See <a href=\"spigot.html\">Spigot edition</a> for what differs."],
-      fabric: ["Put it in <code>mods/</code> with Fabric API.", "Works on a dedicated server and in singleplayer or LAN.", "See <a href=\"fabric.html\">Fabric edition</a>."]
+      fabric: ["Beta: expect bugs, and report them.", "Put it in <code>mods/</code> with Fabric API.", "Works on a dedicated server and in singleplayer or LAN.", "See <a href=\"fabric.html\">Fabric edition</a>."]
     };
     var versions = { paper: ["1.21.11", "26.2", "26.3", "26.4"], spigot: ["1.21.11", "26.2", "26.3"], fabric: ["1.21.11", "26.2", "26.3", "26.4"] };
     var draw = function () {
@@ -359,7 +360,7 @@
     try { saved = JSON.parse(store("pvpbot-config") || "{}"); } catch (e) { saved = {}; }
     var sgroups = [];
     DATA.settings.forEach(function (s) { if (sgroups.indexOf(s.group) < 0) sgroups.push(s.group); });
-    var cst = { q: "", g: "all", scope: "all", faction: "" };
+    var cst = { q: decodeURIComponent((location.hash.match(/q=([^&]+)/) || [])[1] || ""), g: "all", scope: "all", faction: "" };
     cf.innerHTML = '<div class="tool-bar"><input type="search" id="cfg-q" placeholder="Search settings, e.g. shield, aim, pearl" aria-label="Search settings">' +
       '<select id="cfg-g" aria-label="Group"><option value="all">Every group</option>' +
       sgroups.map(function (g) { return '<option value="' + g + '">' + g + "</option>"; }).join("") + "</select>" +
@@ -378,6 +379,7 @@
       code.textContent = keys.length ? keys.map(function (k) { return "/pvpbot " + who + k + " " + fmt(saved[k]); }).join("\n")
         : "# Change a setting above and its /pvpbot set command shows up here.";
       store("pvpbot-config", keys.length ? JSON.stringify(saved) : null);
+      cf.querySelector(".cfg-out").classList.toggle("live", keys.length > 0);
     };
     var change = function (s, v) {
       var same = String(v) === String(s.def);
@@ -424,6 +426,7 @@
         });
       });
     };
+    cf.querySelector("#cfg-q").value = cst.q;
     cf.querySelector("#cfg-q").addEventListener("input", function (e) { cst.q = e.target.value; drawCfg(); });
     cf.querySelector("#cfg-g").addEventListener("change", function (e) { cst.g = e.target.value; drawCfg(); });
     cf.querySelector("#cfg-scope").addEventListener("change", function (e) {
