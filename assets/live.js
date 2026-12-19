@@ -4,10 +4,12 @@
    ?live=<url> tries another endpoint for this visit (testing). */
 (function () {
   "use strict";
-  var q = new URLSearchParams(location.search).get("live");
+  // the ?live= override is for testing on this computer only: on the real site a link can't point it at other numbers
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var q = local ? new URLSearchParams(location.search).get("live") : null;
   if (q) { try { sessionStorage.setItem("pvpbot-live-url", q); } catch (e) {} }
   var BASE = "";
-  try { BASE = sessionStorage.getItem("pvpbot-live-url") || ""; } catch (e) {}
+  if (local) { try { BASE = sessionStorage.getItem("pvpbot-live-url") || ""; } catch (e) {} }
   BASE = (BASE || window.PVPBOT_TELEMETRY || "").replace(/\/+$/, "");
   if (!BASE) return;
 
