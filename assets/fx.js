@@ -481,8 +481,8 @@
     });
   }
 
-  // ---- a ring that follows the cursor -------------------------------------------------------------
-  if (FINE) {
+  // ---- a ring that follows the cursor (not in Firefox, which drew it as a dark blob off the pointer) -------
+  if (FINE && !/firefox|fxios/i.test(navigator.userAgent)) {
     var ring = el("div", "fx-ring"), dot = el("div", "fx-dot");
     document.body.appendChild(ring); document.body.appendChild(dot);
     var mx = -100, my = -100, rx = -100, ry = -100, shown = false;

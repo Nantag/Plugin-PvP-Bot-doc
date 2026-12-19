@@ -80,8 +80,8 @@ body.home .cfg-out ~ .fx-top { bottom: 90px; }
 
 /* ---- cursor ring ------------------------------------------------------------------------------ */
 .fx-ring, .fx-dot { position: fixed; left: 0; top: 0; z-index: 125; pointer-events: none; opacity: 0; transition: opacity .2s; }
-.fx-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--accent) 70%, transparent);
-  box-shadow: 0 0 14px -2px var(--accent); }
+.fx-ring { box-sizing: border-box; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: transparent;
+  border: 1.5px solid rgba(255, 71, 71, .7); will-change: transform; }
 .fx-ring::before, .fx-ring::after { content: ""; position: absolute; background: var(--accent); opacity: 0; transition: opacity .15s; }
 .fx-ring::before { left: 50%; top: -6px; bottom: -6px; width: 1.5px; margin-left: -.75px;
   mask: linear-gradient(transparent 0 6px, #000 6px 11px, transparent 11px calc(100% - 11px), #000 calc(100% - 11px) calc(100% - 6px), transparent 0); }
@@ -91,7 +91,7 @@ body.home .cfg-out ~ .fx-top { bottom: 90px; }
 .fx-ring.hot::before, .fx-ring.hot::after { opacity: 1; }
 .fx-ring.press { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
 .fx-ring { transition: opacity .2s, width .15s, height .15s, margin .15s, border-color .15s; }
-.fx-dot { width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 6px var(--accent-2); }
+.fx-dot { box-sizing: border-box; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; background: var(--accent-2); will-change: transform; }
 .fx-ring.show, .fx-dot.show { opacity: 1; }
 
 /* ---- page wipe -------------------------------------------------------------------------------- */

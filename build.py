@@ -290,7 +290,7 @@ def page_html(p, pages, body, toc):
 """
 
 
-VERSION = "20261219f"
+VERSION = "20261219g"
 # The telemetry Worker (pvpbot-telemetry). Blank: no live panel, the hero keeps its made-up feed.
 TELEMETRY = "https://pvpbot-telemetry.nantag.workers.dev"
 
