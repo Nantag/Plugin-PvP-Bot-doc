@@ -256,3 +256,8 @@ body.has-live .live.min ~ .fx-top, body.has-live.live-min .fx-top { right: 288px
 .lw b { text-align: right; }
 .stats.live-page { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .live.min { width: 252px; }
+.live-friend { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 11.5px; color: var(--muted); text-decoration: none; }
+.live-friend span { font: 700 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #8fd18f; margin-right: 4px; }
+.live-friend:hover { color: var(--text); }
+.stats.friend .stat b { color: #8fd18f; }
+.friend-src { font-size: 13px; color: var(--muted); }
