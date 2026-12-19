@@ -313,7 +313,7 @@
     DATA.commands.forEach(function (c) { if (groups.indexOf(c.group) < 0) groups.push(c.group); });
     var state = { q: "", g: "all", onlyNext: false };
     ct.innerHTML = '<div class="tool-bar"><input type="search" id="cmd-q" placeholder="Search commands, e.g. formation, kit, crowd" aria-label="Search commands">' +
-      '<label class="chip" id="cmd-next" role="button">Next update only</label><span class="tool-count" id="cmd-count"></span></div>' +
+      '<label class="chip" id="cmd-next" role="button">New in 4.0.0</label><span class="tool-count" id="cmd-count"></span></div>' +
       '<div class="chips" id="cmd-groups"></div><div class="cmd-list" id="cmd-list"></div>';
     var gbox = ct.querySelector("#cmd-groups");
     gbox.innerHTML = ['all'].concat(groups).map(function (g) { return '<span class="chip' + (g === "all" ? " on" : "") + '" data-g="' + g + '">' + g + "</span>"; }).join("");
@@ -333,7 +333,7 @@
       list.innerHTML = hits.length ? hits.map(function (c, i) {
         return '<div class="cmd-item"><code>' + pretty(c.usage) + "</code>" +
           '<button class="btn small" type="button" data-i="' + DATA.commands.indexOf(c) + '">Copy</button>' +
-          "<p>" + esc(c.desc) + (c.next ? ' <a class="badge" href="next-update.html">Next update</a>' : "") + "</p></div>";
+          "<p>" + esc(c.desc) + (c.next ? ' <a class="badge" href="v4.html">4.0.0</a>' : "") + "</p></div>";
       }).join("") : '<div class="empty-note">No command matches. Try fewer words.</div>';
       list.querySelectorAll("button[data-i]").forEach(function (b) {
         b.addEventListener("click", function () { copyText(DATA.commands[+b.getAttribute("data-i")].usage, b); });
@@ -411,7 +411,7 @@
       clist.innerHTML = shown.length ? shown.map(function (s) {
         var range = s.type === "INT" || s.type === "DOUBLE" ? " · " + s.min + "–" + s.max : "";
         return '<div class="cfg-row' + (Object.prototype.hasOwnProperty.call(saved, s.key) ? " changed" : "") + '" data-k="' + s.key + '"><div><span class="k">' + esc(s.key) +
-          '</span><span class="g">' + esc(s.group) + range + "</span>" + (s.next ? ' <a class="badge" href="next-update.html">Next update</a>' : "") +
+          '</span><span class="g">' + esc(s.group) + range + "</span>" + (s.next ? ' <a class="badge" href="v4.html">4.0.0</a>' : "") +
           '<div class="d">' + esc(s.desc) + " <span style=\"color:var(--text-faint)\">Default: " + esc(fmt(s.def) || "—") + "</span></div></div>" + input(s) + "</div>";
       }).join("") + (hits.length > shown.length ? '<div class="empty-note">' + (hits.length - shown.length) + " more: search to narrow it down.</div>" : "")
         : '<div class="empty-note">No setting matches.</div>';

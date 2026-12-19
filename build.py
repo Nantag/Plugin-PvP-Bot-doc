@@ -199,7 +199,7 @@ def sidebar(pages, current):
         out.append(f"<h4>{html.escape(section)}</h4>")
         for p in items:
             cls = ' class="active"' if p is current else ""
-            dot = '<span class="new" title="New in the next update"></span>' if p["new"] else ""
+            dot = '<span class="new" title="New in 4.0.0"></span>' if p["new"] else ""
             out.append(f'<a href="{p["url"]}"{cls}>{html.escape(p["title"])}{dot}</a>')
     return "\n".join(out)
 
@@ -283,6 +283,7 @@ def page_html(p, pages, body, toc):
 <script src="assets/data.js?v={VERSION}"></script>
 <script src="assets/app.js?v={VERSION}"></script>
 <script src="assets/fx.js?v={VERSION}"></script>
+<script src="assets/news.js?v={VERSION}"></script>
 <script>window.PVPBOT_TELEMETRY = {json.dumps(TELEMETRY)};</script>
 <script src="assets/live.js?v={VERSION}"></script>
 </body>
@@ -290,7 +291,7 @@ def page_html(p, pages, body, toc):
 """
 
 
-VERSION = "20261219j"
+VERSION = "20261219k"
 # The telemetry Worker (pvpbot-telemetry). Blank: no live panel, the hero keeps its made-up feed.
 TELEMETRY = "https://pvpbot-telemetry.nantag.workers.dev"
 

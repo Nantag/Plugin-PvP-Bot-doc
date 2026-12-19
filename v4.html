@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PvpBot 4.0.0 · PvpBot docs</title>
+<meta name="description" content="Everything new in 4.0.0, released 19 December 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a3302a'/%3E%3Cpath d='M11 24V8h6.5a4.5 4.5 0 0 1 0 9H11' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#07070b">
+<meta property="og:title" content="PvpBot 4.0.0 · PvpBot docs">
+<meta property="og:description" content="Everything new in 4.0.0, released 19 December 2026.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261219k">
+<link rel="stylesheet" href="assets/fx.css?v=20261219k">
+<script>var t='dark';try{t=localStorage.getItem('pvpbot-theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4747"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M16 2.5 27 6.5v8.2c0 7-4.6 12.2-11 14.8C9.6 26.9 5 21.7 5 14.7V6.5z" fill="url(#bm)" opacity=".18" stroke="url(#bm)" stroke-width="1.6"/><path d="m10 9 12 12M22 9 10 21" stroke="url(#bm)" stroke-width="2.6" stroke-linecap="round"/><path d="m8.5 19.5 4 4M23.5 19.5l-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">PvpBot</span><span class="brand-sub">docs</span></a>
+  <nav class="topnav">
+    <a href="quick-start.html">Quick start</a>
+    <a href="command-explorer.html">Commands</a>
+    <a href="config-builder.html">Config builder</a>
+    <a href="whats-new.html">What's new</a>
+    <a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Download</a>
+  </nav>
+  <button class="find" id="find" type="button" aria-label="Find a page, command or setting"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><span>Find pages, commands, settings</span><kbd>Ctrl K</kbd></button>
+  <button class="icon-btn" id="theme" aria-label="Light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<h4>Getting started</h4>
+<a href="index.html">Home</a>
+<a href="installation.html">Installation</a>
+<a href="quick-start.html">Quick start</a>
+<a href="whats-new.html">What&#x27;s new</a>
+<a href="v4.html" class="active">PvpBot 4.0.0</a>
+<h4>Reference</h4>
+<a href="commands.html">Commands</a>
+<a href="command-explorer.html">Command explorer</a>
+<a href="selectors.html">Selectors</a>
+<a href="settings.html">Settings</a>
+<a href="config-builder.html">Config builder</a>
+<a href="addons.html">Add-on API</a>
+<h4>Features</h4>
+<a href="difficulty.html">Difficulty and playstyles</a>
+<a href="combat.html">Combat</a>
+<a href="techniques.html">Mace and spear techniques</a>
+<a href="factions.html">Factions</a>
+<a href="battles.html">Battles and sieges<span class="new" title="New in 4.0.0"></span></a>
+<a href="kits-and-presets.html">Kits and presets</a>
+<a href="regear.html">Regearing</a>
+<a href="movement.html">Movement and orders</a>
+<a href="mounts.html">Mounts<span class="new" title="New in 4.0.0"></span></a>
+<a href="menus.html">Menus</a>
+<a href="scripts.html">Scripts</a>
+<a href="jobs.html">Jobs<span class="new" title="New in 4.0.0"></span></a>
+<a href="companions.html">Companions</a>
+<a href="skins.html">Skins and names</a>
+<a href="crowds.html">Crowds and hand control<span class="new" title="New in 4.0.0"></span></a>
+<a href="ghosts.html">Ghosts</a>
+<h4>Help</h4>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="arena.html">Arena, stats and debug view</a>
+<a href="spigot.html">Spigot edition</a>
+<a href="fabric.html">Fabric edition<span class="new" title="New in 4.0.0"></span></a>
+<a href="telemetry.html">Live stats and telemetry<span class="new" title="New in 4.0.0"></span></a>
+<a href="benchmarks.html">Benchmarks</a>
+</nav>
+<main class="content">
+<article>
+<div class="crumb">Getting started</div><h1>PvpBot 4.0.0</h1><p class="lead">Everything new in 4.0.0, released 19 December 2026.</p>
+<p class="status"><a class="badge" href="v4.html">New in 4.0.0</a> On Modrinth now for Paper, Spigot and Fabric
+(the Fabric edition is still a beta).</p>
+
+<h2 id="new-editions-and-versions">New editions and versions<a class="anchor" href="#new-editions-and-versions" aria-hidden="true">#</a></h2>
+<ul>
+  <li>The <a href="fabric.html">Fabric edition</a> (beta), for 1.21.11, 26.2, 26.3 and 26.4.</li>
+  <li>Paper jars for Minecraft 26.4.</li>
+  <li>The Spigot edition (1.21.11, 26.2, 26.3) with every new feature; see <a href="spigot.html">Spigot edition</a> for the
+  little that differs.</li>
+</ul>
+
+<h2 id="new-features">New features<a class="anchor" href="#new-features" aria-hidden="true">#</a></h2>
+<ul>
+  <li><a href="battles.html">Battles and sieges</a>: battle formats and orders, volleys, siege crews, parleys, horn calls,
+  ceremonies, drill, surround and ranks.</li>
+  <li><a href="jobs.html">Jobs</a>: mining, felling, farming and schematic building.</li>
+  <li><a href="mounts.html">Mounts</a> with horse armour, coats and happy ghast harnesses.</li>
+  <li><a href="crowds.html">Crowds</a> of extras and <a href="crowds.html#hand-control">hand control</a>.</li>
+  <li>Tips on every command: a wrong or half-typed command shows its usage.</li>
+  <li>Ready-made army scripts (<code>bandit_army</code>, <code>player_army</code>, <code>army_dismiss</code>) and better
+  loadouts for the three gamemode masters.</li>
+  <li>Smarter healing (no slow heal with the enemy in reach) and quicker escapes from cobwebs.</li>
+  <li><a href="telemetry.html">Anonymous stats and a live kill feed</a>, easy to turn off.</li>
+</ul>
+
+<h2 id="new-commands">New commands<a class="anchor" href="#new-commands" aria-hidden="true">#</a></h2>
+<p>Every command new in 4.0.0 is marked in the <a href="command-explorer.html">command explorer</a>;
+tick "New in 4.0.0" to see just those.</p>
+
+<h2 id="new-settings">New settings<a class="anchor" href="#new-settings" aria-hidden="true">#</a></h2>
+<p>These settings are new. They're also in the <a href="config-builder.html">config builder</a>.</p>
+<h3 id="general">General<a class="anchor" href="#general" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>drop-items</code></td><td class="def"><code>—</code></td><td class="def">true / false</td><td>Bots drop what they carried (and XP) when they die; false = nothing drops, so kits stay in the arena</td></tr><tr><td><code>bot-view-distance</code></td><td class="def"><code>4</code></td><td class="def">0 – 32</td><td>Each bot&#x27;s own view distance in chunks (what it keeps loaded and tracks; 0 = the server&#x27;s) - lower is cheaper</td></tr><tr><td><code>flow-paths</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>Bots headed for the same place share one route map built off the main thread, instead of each searching its own</td></tr><tr><td><code>ai-tiers</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>Idle bots think less often: every 2nd tick with a player within 90 blocks, every 10th with nobody near (anything busy: every tick)</td></tr><tr><td><code>main-hand</code></td><td class="def"><code>right</code></td><td class="def">right / left / random</td><td>Which hand bots favour: right, left, or random (left for left-hand-percent of them, the same bot always the same)</td></tr><tr><td><code>left-hand-percent</code></td><td class="def"><code>10</code></td><td class="def">0 – 100</td><td>With main-hand random: how many bots in a hundred are left-handed</td></tr><tr><td><code>spawn-gear</code></td><td class="def"><code>none</code></td><td class="def">none / random</td><td>What a newly spawned bot carries: none (empty, give it a kit), or random armour, a sword or axe, often a bow, shield and food</td></tr><tr><td><code>join-messages</code></td><td class="def"><code>false</code></td><td class="def">true / false</td><td>Show &quot;&lt;bot&gt; joined the game&quot; in chat when a bot spawns (off: bots arrive silently)</td></tr><tr><td><code>leave-messages</code></td><td class="def"><code>false</code></td><td class="def">true / false</td><td>Show &quot;&lt;bot&gt; left the game&quot; in chat when a bot is removed (off: bots leave silently)</td></tr><tr><td><code>bot-advancements</code></td><td class="def"><code>false</code></td><td class="def">true / false</td><td>Let bots earn advancements (off saves tick time: every item a bot touches checks hundreds of criteria)</td></tr></tbody></table></div>
+<h3 id="combat">Combat<a class="anchor" href="#combat" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>parry-chance</code></td><td class="def"><code>-1</code></td><td class="def">-1 – 100</td><td>How often it raises its shield to wait out your swing, percent per gap between its own (-1 = by playstyle: 80, defensive 95, aggressive 55)</td></tr><tr><td><code>shield-patience</code></td><td class="def"><code>-1</code></td><td class="def">-1 – 100</td><td>How long it holds the shield up waiting for your swing before it swings first, ticks (-1 = by playstyle: about 28, defensive 45, aggressive 14)</td></tr><tr><td><code>shield-approach</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>Keeps its shield up while closing in out of reach (slow: a blocking walk) - off, it walks in and only blocks in reach</td></tr><tr><td><code>attribute-swap-mode</code></td><td class="def"><code>auto</code></td><td class="def">auto / on / off</td><td>Does attribute swapping work here? auto = tested on a bot (the way a client switches slot), on/off = decide it yourself</td></tr></tbody></table></div>
+<h3 id="army">Army<a class="anchor" href="#army" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>balance-targets</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>A faction facing several enemies spreads its fighters across them by gear instead of piling onto one</td></tr><tr><td><code>horn-orders</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>A goat horn blown by whoever commands bots is an order, by its tune (/pvpbot horn): charge, hold, retreat...</td></tr><tr><td><code>battle-aftermath</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>After a battle goes quiet, a line gathers the dropped gear, kneels where its dead fell and stands to</td></tr><tr><td><code>bodyguard</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>Bots following a player step between them and whoever goes for them - the two nearest, shields up</td></tr></tbody></table></div>
+<h3 id="mounts">Mounts<a class="anchor" href="#mounts" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>mount</code></td><td class="def"><code>none</code></td><td class="def">none / horse / camel / happy_ghast</td><td>What the faction rides: none, horse, camel or happy_ghast (spawn them with /pvpbot mount)</td></tr><tr><td><code>mount-auto</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>Bots get on the nearest free mount of their faction&#x27;s kind by themselves</td></tr><tr><td><code>mount-armor</code></td><td class="def"><code>none</code></td><td class="def">none / leather / copper / iron / golden / diamond / netherite</td><td>The armour a horse spawned for a bot wears (/pvpbot mount): none, leather, copper, iron, golden, diamond or netherite</td></tr><tr><td><code>mount-color</code></td><td class="def"><code>random</code></td><td class="def">random / white / creamy / chestnut / brown / black / gray / dark_brown</td><td>A spawned horse&#x27;s coat: random, or one colour for the whole faction</td></tr><tr><td><code>mount-harness</code></td><td class="def"><code>black</code></td><td class="def">black / white / gray / light_gray / brown / red / orange / yellow / lime / green / cyan / light_blue / blue / purple / magenta / pink</td><td>The harness colour of a spawned happy ghast (its banner colour, say)</td></tr></tbody></table></div>
+<h3 id="techniques">Techniques<a class="anchor" href="#techniques" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>crystal-pvp</code></td><td class="def"><code>false</code></td><td class="def">true / false</td><td>End crystal PvP: short bursts of crystals on the best seat round the target (needs crystals, obsidian, a totem)</td></tr><tr><td><code>mace-totem-hand</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>Forecast mace dives; if one would kill and there&#x27;s no offhand totem, hold a totem in the main hand till it lands</td></tr><tr><td><code>combo-break</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>Caught in a combo: jump out of its rhythm at two hits in a row, pearl out at four (rolled on technique skill)</td></tr></tbody></table></div>
+<h3 id="potions">Potions<a class="anchor" href="#potions" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>invisibility</code></td><td class="def"><code>never</code></td><td class="def">never / ambush / always</td><td>Drink invisibility potions as a fight buff: never (only for /pvpbot hide), ambush (from far off, unseen), always</td></tr><tr><td><code>invis-strip-armour</code></td><td class="def"><code>false</code></td><td class="def">true / false</td><td>While invisible for a fight, take the armour off piece by piece (it shows on an invisible player) and put it back on when close or hurt</td></tr></tbody></table></div>
+<h3 id="healing">Healing<a class="anchor" href="#healing" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>heal-distance-min</code></td><td class="def"><code>—</code></td><td class="def">2 – 64</td><td>Healing: backs off again only when they get closer than this</td></tr><tr><td><code>heal-distance</code></td><td class="def"><code>—</code></td><td class="def">2 – 64</td><td>Healing: the distance it makes for (each retreat rolls its own around this)</td></tr><tr><td><code>heal-distance-max</code></td><td class="def"><code>—</code></td><td class="def">2 – 96</td><td>Healing: closes in again only when they get further than this</td></tr></tbody></table></div>
+<h3 id="behaviour-loot-and-human-habits">Behaviour, loot and human habits<a class="anchor" href="#behaviour-loot-and-human-habits" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>recklessness</code></td><td class="def"><code>0.3</code></td><td class="def">0 – 1</td><td>How much of their own side bots risk with TNT carts: 0 careful (sword first), 0.3 ordinary, 0.75+ reckless (hits allies), 1 maniac</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>loot-pickup</code></td><td class="def"><code>all</code></td><td class="def">all / allies / own</td><td>Which death drops bots pick up: all, only their own faction&#x27;s and allies&#x27; (allies), or only their own (own)</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>eased-head</code></td><td class="def"><code>true</code></td><td class="def">true / false</td><td>Others see the bot&#x27;s head follow its real aim the way a person&#x27;s does, instead of snapping (aim itself is unchanged)</td></tr></tbody></table></div>
+<h3 id="skill-per-technique">Skill per technique<a class="anchor" href="#skill-per-technique" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table class="settings"><thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead><tbody><tr><td><code>skill-breach-swap</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at breach-swap, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-mace-stun</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at mace-stun, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-spear-stun-slam</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at spear-stun-slam, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-pearl-catch</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at pearl-catch, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-elytra-drop</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at elytra-drop, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-elytra-dive</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at elytra-dive, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-apex-dash</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at apex-dash, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-spear-double-pop</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at spear-double-pop, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-wc-cancel</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at wc-cancel, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-combo-break-jump</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at combo-break-jump, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-combo-break-pearl</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at combo-break-pearl, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-danger-pearl</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at danger-pearl, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-crystal-pop</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at crystal-pop, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-crystal-seat</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at crystal-seat, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-lava-place</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at lava-place, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr><tr><td><code>skill-rod-pull</code></td><td class="def"><code>0</code></td><td class="def">0 – 5</td><td>Skill at rod-pull, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)</td></tr></tbody></table></div>
+</article>
+<nav class="pager"><a class="prev" href="whats-new.html"><small>← Previous</small>What&#x27;s new</a><a class="next" href="commands.html"><small>Next →</small>Commands</a></nav>
+<footer class="foot"><span>PvpBot · Paper, Spigot and Fabric · 1.21.11, 26.2, 26.3, 26.4</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
+</main>
+<aside class="toc"><h5>On this page</h5><a href="#new-editions-and-versions">New editions and versions</a><a href="#new-features">New features</a><a href="#new-commands">New commands</a><a href="#new-settings">New settings</a><a href="#general" class="sub">General</a><a href="#combat" class="sub">Combat</a><a href="#army" class="sub">Army</a><a href="#mounts" class="sub">Mounts</a><a href="#techniques" class="sub">Techniques</a><a href="#potions" class="sub">Potions</a><a href="#healing" class="sub">Healing</a><a href="#behaviour-loot-and-human-habits" class="sub">Behaviour, loot and human habits</a><a href="#skill-per-technique" class="sub">Skill per technique</a></aside>
+</div>
+<script src="assets/search-index.js?v=20261219k"></script>
+<script src="assets/data.js?v=20261219k"></script>
+<script src="assets/app.js?v=20261219k"></script>
+<script src="assets/fx.js?v=20261219k"></script>
+<script src="assets/news.js?v=20261219k"></script>
+<script>window.PVPBOT_TELEMETRY = "https://pvpbot-telemetry.nantag.workers.dev";</script>
+<script src="assets/live.js?v=20261219k"></script>
+</body>
+</html>

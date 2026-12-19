@@ -260,3 +260,26 @@ body.has-live .live.min ~ .fx-top, body.has-live.live-min .fx-top { right: 288px
 .live-weapons.cmds { max-width: 640px; }
 .lw-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 760px) { .stats.live-page { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- what's new popup ----------------------------------------------------------------------- */
+.news { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; }
+.news-back { position: absolute; inset: 0; background: rgba(4, 4, 8, .66); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: palFade .2s ease; }
+.news-box { position: relative; width: min(720px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; border-radius: 18px; padding: 26px 26px 22px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule-strong)); background: var(--panel-solid);
+  box-shadow: var(--glow), 0 40px 100px -20px rgba(0, 0, 0, .85); animation: palIn .26s cubic-bezier(.2, .9, .25, 1.1); }
+.news.out .news-back { opacity: 0; transition: opacity .2s; }
+.news.out .news-box { opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .2s, transform .2s; }
+.news-x { position: absolute; top: 12px; right: 14px; border: 0; background: none; color: var(--text-faint); font-size: 24px; line-height: 1; cursor: pointer; }
+.news-x:hover { color: var(--text); }
+.news-eyebrow { margin: 0 0 6px; font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); display: flex; align-items: center; gap: 8px; }
+.news-box h2 { margin: 0 0 14px; font-size: 30px; background: linear-gradient(90deg, #ffd65c, #ff3a2e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.news-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 620px) { .news-list { grid-template-columns: 1fr; } }
+.news-list li { display: grid; align-content: start; gap: 2px; padding: 8px 11px; border-radius: 10px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--accent) 5%, transparent);
+  animation: newsIn .35s ease both; }
+.news-list strong { font-size: 14px; color: var(--text); }
+.news-list span { font-size: 12.5px; line-height: 1.4; color: var(--text-muted, var(--text-faint)); }
+@keyframes newsIn { from { opacity: 0; transform: translateX(-8px); } }
+.news-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.news-act .ghost { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { .news-box, .news-back, .news-list li { animation: none; } }
