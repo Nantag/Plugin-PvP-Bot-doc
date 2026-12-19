@@ -1,0 +1,36 @@
+---
+title: Mounts
+section: Features
+order: 42
+new: true
+lead: Bots on horses, camels and happy ghasts, with armour, coats and harnesses.
+---
+<p class="status"><a class="badge" href="next-update.html">Next update</a> Not in the Modrinth download yet.</p>
+
+<h2>A mount for each bot</h2>
+<pre><code>/pvpbot mount faction red horse armor=netherite color=black
+/pvpbot mount all camel
+/pvpbot mount faction blue happy_ghast harness=blue
+/pvpbot mount all off</code></pre>
+<p><code>/pvpbot mount &lt;bots&gt; &lt;horse|camel|happy_ghast|off&gt;</code> puts a ready, saddled mount under each bot.
+<code>off</code> takes them away. Any <a href="selectors.html">selector</a> works for <code>&lt;bots&gt;</code>.</p>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>armor=&lt;tier&gt;</code></td><td>Horse armour: none, leather, copper, iron, gold, diamond or netherite.</td></tr>
+<tr><td><code>color=&lt;coat&gt;</code></td><td>A horse's coat: white, creamy, chestnut, brown, black, gray, dark_brown, or random.</td></tr>
+<tr><td><code>harness=&lt;colour&gt;</code></td><td>A happy ghast's harness, in any dye colour: the faction's banner colour, say.</td></tr>
+</tbody></table></div>
+<p>Without options, the faction's own mount settings decide.</p>
+
+<h2>Faction settings</h2>
+<div class="table-wrap"><table class="settings">
+<thead><tr><th>Setting</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>mount</code></td><td class="def"><code>none</code></td><td>none, horse, camel, happy_ghast</td><td>What the faction rides.</td></tr>
+<tr><td><code>mount-auto</code></td><td class="def"><code>true</code></td><td>true, false</td><td>Bots get on the nearest free mount of their faction's kind by themselves.</td></tr>
+<tr><td><code>mount-armor</code></td><td class="def"><code>none</code></td><td>armour tiers</td><td>The armour a spawned horse wears.</td></tr>
+<tr><td><code>mount-color</code></td><td class="def"><code>random</code></td><td>coats</td><td>A spawned horse's coat.</td></tr>
+<tr><td><code>mount-harness</code></td><td class="def"><code>black</code></td><td>dye colours</td><td>A spawned happy ghast's harness.</td></tr>
+</tbody></table></div>
+<p>Set them for one faction with <code>/pvpbot faction set &lt;faction&gt; mount-armor diamond</code>.</p>

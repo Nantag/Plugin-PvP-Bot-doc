@@ -1,0 +1,75 @@
+---
+title: Crowds and hand control
+section: Features
+order: 75
+new: true
+lead: Extras by the thousand for scenes and events, and any bot driven by hand.
+---
+<p class="status"><a class="badge" href="next-update.html">Next update</a> Not in the Modrinth download yet.</p>
+
+<h2>Crowds</h2>
+<p>A crowd member looks like a player (skin, armour, held items) but isn't one: it's a vanilla mannequin. It doesn't
+fight, think or show in the player list, so a server can hold thousands of them for a fraction of what bots cost (Paper and Fabric editions). Use them
+for armies in the background, audiences, parades and towns that feel lived in.</p>
+<pre><code>/pvpbot crowd spawn 500 30 group=fans skin=pool
+/pvpbot crowd goto 120 64 -40
+/pvpbot crowd emote cheer 5</code></pre>
+
+<h3>Spawning</h3>
+<p><code>/pvpbot crowd spawn &lt;count&gt; [radius]</code> places them around you. Options:</p>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>group=&lt;name&gt;</code></td><td>Name the group, so later orders can target just it.</td></tr>
+<tr><td><code>kit=&lt;kit&gt;</code></td><td>Dress them in a saved kit.</td></tr>
+<tr><td><code>armor=&lt;tier&gt;</code></td><td>A full set: leather, chainmail, iron, gold, diamond or netherite.</td></tr>
+<tr><td><code>hold=&lt;item&gt;</code>, <code>offhand=&lt;item&gt;</code></td><td>What they hold.</td></tr>
+<tr><td><code>skin=pool|default|online|&lt;name&gt;</code></td><td>Skins from the bot skin pool, the default skins, online players' skins, or one account's.</td></tr>
+<tr><td><code>at=x,y,z[,world]</code></td><td>Spawn somewhere else than where you stand.</td></tr>
+</tbody></table></div>
+
+<h3>Moving and acting</h3>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/pvpbot crowd goto &lt;player|x y z&gt;</code></td><td>March there, keeping their places.</td></tr>
+<tr><td><code>/pvpbot crowd follow &lt;player&gt;</code></td><td>Follow a player around.</td></tr>
+<tr><td><code>/pvpbot crowd wander [radius]</code></td><td>Mill about.</td></tr>
+<tr><td><code>/pvpbot crowd stop</code></td><td>Stand still.</td></tr>
+<tr><td><code>/pvpbot crowd tp &lt;player|x y z&gt;</code></td><td>Move them instantly.</td></tr>
+<tr><td><code>/pvpbot crowd emote &lt;emote&gt; [seconds]</code></td><td>hop, sneak, punch, cheer, wave, dance, nod, spin, salute, glance, or none.</td></tr>
+<tr><td><code>/pvpbot crowd look &lt;player|off&gt;</code></td><td>Everyone turns to watch someone.</td></tr>
+<tr><td><code>/pvpbot crowd speed &lt;slow|walk|sprint|n&gt;</code></td><td>How fast they move.</td></tr>
+<tr><td><code>/pvpbot crowd list</code>, <code>clear [group=&lt;name&gt;]</code></td><td>The groups and their size; remove them.</td></tr>
+</tbody></table></div>
+<p>Every order takes <code>group=&lt;name&gt;</code> to apply to one group only.</p>
+
+<h3>Turning extras into bots</h3>
+<p><code>/pvpbot crowd promote &lt;count|all&gt; [kit=&lt;kit&gt;]</code> turns members into real bots where they stand,
+nearest to you first, keeping their skin. With <code>/pvpbot crowd standins &lt;radius&gt;</code> it happens by itself:
+any member a player comes within that radius of becomes a bot, so a crowd of 2000 can still fight whoever walks into
+it. <code>standins off</code> stops it.</p>
+
+<h2>Hand control</h2>
+<p><code>/pvpbot control &lt;bot&gt;</code> sets the bot's own AI aside and lets you drive it, for recording, scenes or
+testing. <code>release</code> gives it back.</p>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>forward|back|left|right [seconds]</code></td><td>Walk; without seconds it keeps going until <code>stop</code>.</td></tr>
+<tr><td><code>jump [hold|off]</code>, <code>sneak|sprint [on|off]</code></td><td>Jump once or keep jumping; sneak and sprint.</td></tr>
+<tr><td><code>look &lt;yaw&gt; &lt;pitch&gt;</code>, <code>look at &lt;player|x y z&gt;</code>, <code>turn &lt;degrees&gt;</code></td><td>Where it looks.</td></tr>
+<tr><td><code>attack [once|hold [ticks]|stop]</code></td><td>Swing at what it looks at.</td></tr>
+<tr><td><code>use [once|hold|stop]</code></td><td>Use the held item: eat, draw a bow, raise a shield, place.</td></tr>
+<tr><td><code>slot &lt;1-9&gt;</code>, <code>drop [all]</code></td><td>Change hotbar slot, throw the held item.</td></tr>
+<tr><td><code>info</code>, <code>release</code></td><td>What it's holding down; hand it back to its AI.</td></tr>
+</tbody></table></div>
+<pre><code>/pvpbot control Kestrel look at Steve
+/pvpbot control Kestrel forward 2
+/pvpbot control Kestrel attack once
+/pvpbot control Kestrel release</code></pre>
+
+<h2>Spawn options</h2>
+<p>Two new settings shape every new bot: <code>spawn-gear</code> (<code>none</code>, or random armour and weapons) and
+<code>main-hand</code> (<code>right</code>, <code>left</code> or <code>random</code>, with <code>left-hand-percent</code>
+left-handed). See the <a href="config-builder.html">config builder</a>.</p>

@@ -1,0 +1,33 @@
+---
+title: Jobs
+section: Features
+order: 55
+new: true
+lead: Bot crews that mine, cut trees, farm and build schematics, emptying their bags into a chest.
+---
+<p class="status"><a class="badge" href="next-update.html">Next update</a> Not in the Modrinth download yet.</p>
+
+<h2>Setting up a job</h2>
+<ol>
+  <li>Mark the work area: stand at one corner and run <code>/pvpbot job pos1</code>, then <code>/pvpbot job pos2</code>
+  at the other. A WorldEdit selection works too.</li>
+  <li>Look at a chest and run <code>/pvpbot job chest</code>. Crews empty their bags into it, or take blocks from it.</li>
+  <li>Give the order.</li>
+</ol>
+<pre><code>/pvpbot job pos1
+/pvpbot job pos2
+/pvpbot job chest
+/pvpbot job mine faction miners</code></pre>
+
+<h2>Jobs</h2>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Command</th><th>What the crew does</th></tr></thead>
+<tbody>
+<tr><td><code>/pvpbot job mine &lt;bots&gt;</code></td><td>Digs out the area.</td></tr>
+<tr><td><code>/pvpbot job fell &lt;bots&gt;</code></td><td>Cuts down the trees in it.</td></tr>
+<tr><td><code>/pvpbot job farm &lt;bots&gt;</code></td><td>Harvests and replants.</td></tr>
+<tr><td><code>/pvpbot job build &lt;file&gt; &lt;bots&gt; [rotate=0|90|180|270] [mode=supplied|survival] [at=x,y,z]</code></td><td>Builds a <code>.litematic</code> schematic block by block. <code>supplied</code> gives them the blocks; <code>survival</code> takes them from the chest.</td></tr>
+<tr><td><code>/pvpbot job stop &lt;bots&gt;</code>, <code>job list</code></td><td>Stop working; the jobs going now.</td></tr>
+</tbody></table></div>
+<p>Instead of the markers you can pass <code>area=x1,y1,z1,x2,y2,z2</code> and <code>chest=x,y,z</code> on the command.
+Schematics go in <code>plugins/PvpBot/schematics/</code>.</p>

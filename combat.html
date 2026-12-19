@@ -8,16 +8,23 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a3302a'/%3E%3Cpath d='M11 24V8h6.5a4.5 4.5 0 0 1 0 9H11' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css">
-<script>try{var t=localStorage.getItem('pvpbot-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="theme-color" content="#07070b">
+<meta property="og:title" content="Combat · PvpBot docs">
+<meta property="og:description" content="How a bot picks targets, how it hits, and which techniques it uses.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261219">
+<script>var t='dark';try{t=localStorage.getItem('pvpbot-theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <header class="topbar">
   <button class="icon-btn menu-btn" id="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="brand" href="index.html">PvpBot<span class="brand-sub">docs</span></a>
+  <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4747"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M16 2.5 27 6.5v8.2c0 7-4.6 12.2-11 14.8C9.6 26.9 5 21.7 5 14.7V6.5z" fill="url(#bm)" opacity=".18" stroke="url(#bm)" stroke-width="1.6"/><path d="m10 9 12 12M22 9 10 21" stroke="url(#bm)" stroke-width="2.6" stroke-linecap="round"/><path d="m8.5 19.5 4 4M23.5 19.5l-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">PvpBot</span><span class="brand-sub">docs</span></a>
   <nav class="topnav">
-    <a href="next-update.html">Next update</a>
+    <a href="quick-start.html">Quick start</a>
+    <a href="command-explorer.html">Commands</a>
+    <a href="config-builder.html">Config builder</a>
+    <a href="whats-new.html">What's new</a>
     <a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Download</a>
   </nav>
   <div class="search">
@@ -34,29 +41,37 @@
 <a href="index.html">Home</a>
 <a href="installation.html">Installation</a>
 <a href="quick-start.html">Quick start</a>
+<a href="whats-new.html">What&#x27;s new</a>
 <a href="next-update.html">Next update</a>
 <h4>Reference</h4>
 <a href="commands.html">Commands</a>
+<a href="command-explorer.html">Command explorer</a>
 <a href="selectors.html">Selectors</a>
 <a href="settings.html">Settings</a>
+<a href="config-builder.html">Config builder</a>
 <a href="addons.html">Add-on API</a>
 <h4>Features</h4>
 <a href="difficulty.html">Difficulty and playstyles</a>
 <a href="combat.html" class="active">Combat</a>
 <a href="techniques.html">Mace and spear techniques</a>
 <a href="factions.html">Factions</a>
+<a href="battles.html">Battles and sieges<span class="new" title="New in the next update"></span></a>
 <a href="kits-and-presets.html">Kits and presets</a>
 <a href="regear.html">Regearing</a>
 <a href="movement.html">Movement and orders</a>
+<a href="mounts.html">Mounts<span class="new" title="New in the next update"></span></a>
 <a href="menus.html">Menus</a>
 <a href="scripts.html">Scripts</a>
+<a href="jobs.html">Jobs<span class="new" title="New in the next update"></span></a>
 <a href="companions.html">Companions</a>
 <a href="skins.html">Skins and names</a>
+<a href="crowds.html">Crowds and hand control<span class="new" title="New in the next update"></span></a>
 <a href="ghosts.html">Ghosts</a>
 <h4>Help</h4>
 <a href="troubleshooting.html">Troubleshooting</a>
 <a href="arena.html">Arena, stats and debug view</a>
 <a href="spigot.html">Spigot edition</a>
+<a href="fabric.html">Fabric edition<span class="new" title="New in the next update"></span></a>
 <a href="benchmarks.html">Benchmarks</a>
 </nav>
 <main class="content">
@@ -313,11 +328,12 @@ hang in the air and never land. Set it to something like <code>5000</code> and r
 health. It's used per faction (<code>/pvpbot faction set bosses stasis true</code>) for characters that must not die.</p>
 </article>
 <nav class="pager"><a class="prev" href="difficulty.html"><small>← Previous</small>Difficulty and playstyles</a><a class="next" href="techniques.html"><small>Next →</small>Mace and spear techniques</a></nav>
-<footer class="foot"><span>PvpBot · Paper and Spigot 1.21.11 / 26.2 / 26.3</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
+<footer class="foot"><span>PvpBot · Paper, Spigot and Fabric · 1.21.11, 26.2, 26.3, 26.4</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
 </main>
 <aside class="toc"><h5>On this page</h5><a href="#a-human-opponent">A human opponent</a><a href="#aim-that-decides-hits">Aim that decides hits</a><a href="#picking-a-target">Picking a target</a><a href="#detection" class="sub">Detection</a><a href="#senses" class="sub">Senses</a><a href="#it-doesn-t-attack-at-once" class="sub">It doesn&#x27;t attack at once</a><a href="#melee">Melee</a><a href="#fighting-smarter">Fighting smarter</a><a href="#mace">Mace</a><a href="#elytra-mace" class="sub">Elytra mace</a><a href="#against-someone-on-an-elytra" class="sub">Against someone on an elytra</a><a href="#cart-pvp">Cart PvP</a><a href="#weapon-swapping">Weapon swapping</a><a href="#bows-and-crossbows">Bows and crossbows</a><a href="#more-items">More items</a><a href="#survival">Survival</a><a href="#cobwebs" class="sub">Cobwebs</a><a href="#escapes" class="sub">Escapes</a><a href="#orbital-strike-cannon">Orbital Strike Cannon</a><a href="#stasis">Stasis</a></aside>
 </div>
-<script src="assets/search-index.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/search-index.js?v=20261219"></script>
+<script src="assets/data.js?v=20261219"></script>
+<script src="assets/app.js?v=20261219"></script>
 </body>
 </html>

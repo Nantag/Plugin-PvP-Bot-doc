@@ -1,0 +1,210 @@
+# Command hints (CommandHints): usage<TAB>what it does. "# top" lines: first-word descriptions.
+/pvpbot spawn [name|count|names:<table>] [skinFrom|count]	spawn bots: a name, a count, or names from a table; the second word copies a skin (or is a count)
+/pvpbot remove <bot>	remove one bot
+/pvpbot removeall	remove every bot
+/pvpbot list	every bot, its faction and what it's doing
+/pvpbot reload	config.yml and messages.yml
+/pvpbot stats [name]	kills, deaths, accuracy (anyone can use it)
+/pvpbot stats top [kills|kd|accuracy|damage]	the leaderboard: kills, K/D, accuracy or damage
+/pvpbot stats reset <name|all>	wipe one bot's or player's stats, or everyone's
+/pvpbot diagnose <bot>	why a bot can't be hurt, can't move or can't hit
+/pvpbot diagnose <player> [reset]	why bots won't fight or can't hurt a real player
+/pvpbot attack <bot> <target>	send a bot after a player, mob or bot
+/pvpbot fight <bot> <bot>	two bots fight each other
+/pvpbot stop <bot>	a bot stops whatever it's doing
+/pvpbot retreat <bot|all|faction <name>|overfaction <name>|latest> [run|scatter] [to <player|x y z>]	fall back fighting: half covers while half runs, wounded first (run: just run; scatter: every way)
+/pvpbot retreat stop <bot|all|faction <name>>	call off a retreat
+/pvpbot hide <bot|all|faction <name>>	bots hide from enemies (cover, darkness, invisibility)
+/pvpbot hide stop <bot|all|faction <name>>	bots come out of hiding
+/pvpbot restock <bot|all|faction <name>> [instant]	regear now: a box it carries, else its ender chest
+/pvpbot arena start <kitA> <kitB> [rounds] [skillA] [skillB]	bot vs bot, with a stats report
+/pvpbot arena stop | report	end the arena early, or show the last report
+/pvpbot debugview <bot|all>	what a bot is doing (and who has its hands), floating over it
+/pvpbot tether <target> <leader> <bot|all|faction <name>|overfaction <name>|random[...]> [radius]	bots keep a target near its leader, escorting it
+/pvpbot tether stop <target>	end an escort
+/pvpbot tether info <target>	who escorts a target, and how close
+/pvpbot follow <bot|all|faction <name>> <target> [shape] [size] [option=value...]	bots follow someone in a formation shape
+/pvpbot formation menu | help | list | preview <shape> [size] [options] [count=N] | set <bots> <shape|options> | info <bot>	formation shapes: menu, list, a particle preview, set on bots, info
+/pvpbot drill <bots> halt|march|left|right|about|front|attention|ease|present|kneel	parade-ground orders to bots in formation ("mine" = bots following you)
+/pvpbot battle <bots> shieldwall|phalanx|testudo|wedge|skirmish|auto|choke [width=N] [at x y z] [facing=yaw] | <bots> hold|advance|fallback|charge|reform|flank [left|right]|reserve|volley|volleys|atwill|here|info|end	battle formations: roles by kit, shields in front, bow volleys over them, crossbowmen on the wings; morale per line
+/pvpbot siege <bots|mine> breach [x y z] | ladders [x y z] | defend [radius] | equip sapper|ladders|defender | stop | info	siege kit: TNT sappers, ladders up a wall, defenders knocking them down (lava down them)
+/pvpbot parley <factionA> <factionB> [gap=N] [shape] [at x y z] [facing=yaw] | fight [faction] | end [faction] | info	two sides drawn up facing each other, leaders talk; a blow or the order starts the fight
+/pvpbot horn [give|list]	the eight horn calls by tune - Yearn is the retreat horn
+/pvpbot ceremony <bots> honour [for <player>] | volley [count] | procession [for <player>] | end	guard of honour, ceremonial volley, procession with banners
+/pvpbot cheer <bots> [seconds] [for <player>] [hold] | stop <bots>	bots cheer a player for some seconds (hold: shields up for a speech)
+/pvpbot follow stop <bot|all>	bots stop following
+/pvpbot guard <bot|all|faction <name>> <radius> [x y z]	bots guard a spot inside a radius
+/pvpbot guard stop <bot|all>	bots stop guarding
+/pvpbot tp <bot|all|faction <name>> <player|bot|x y z>	teleport bots to a player, bot or coordinates
+/pvpbot tp portal [ground] <bot|all|faction <name>|overfaction <name>|random[...]> <player|bot|x y z> [range]	bots walk into a nether portal and come out near the destination
+/pvpbot tp pearl <bot|all|faction <name>|overfaction <name>|random[...]> <player|bot|x y z> [range]	bots throw ender pearls to reach the destination
+/pvpbot pause <bot|all|faction <name>>	freeze bots' AI (they stand still)
+/pvpbot resume <bot|all|faction <name>>	unfreeze bots' AI
+/pvpbot path create <name> | add <name> | remove <name> <index> | delete <name> | list [name]	patrol paths: create, add your position as a waypoint, remove, delete, list
+/pvpbot path assign <bot|all|faction <name>> <path> | stop <bot|all>	bots walk a patrol path in a loop (or stop)
+/pvpbot path command <path> <index> add <command...> | list | remove <n> | clear	commands run when a bot reaches a waypoint
+/pvpbot menu	the menus: bots, kits, factions, presets, settings
+/pvpbot settings	the settings chest (in-game)
+/pvpbot settings search <word>	the chest, showing only what matches
+/pvpbot settings bot <bot> | faction <faction>	the chest for one bot / one faction
+/pvpbot settings list [group|word]	print them instead
+/pvpbot set <setting> <value>	change a setting for every bot (Tab lists them)
+/pvpbot faction set <faction> <setting> <value>	change a setting for one faction only
+/pvpbot faction preset <faction|pattern*|overfaction:name>[,...] <preset>	a global preset's settings onto factions (e.g. the bandits preset onto every bandit faction)
+/pvpbot faction settings <faction> [word]	the faction's settings screen
+/pvpbot difficulty [list]	the difficulty knobs and their values
+/pvpbot difficulty preset <easy|medium|hard|expert|professional|perfect>	set every knob from a preset
+/pvpbot difficulty <knob> <value>	set one knob (aim, reaction, accuracy...)
+/pvpbot difficulty bot <bot> [list|preset <level>|clear|<knob> <value>]	difficulty for one bot only
+/pvpbot difficulty faction <faction> [list|preset <level>|clear|<knob> <value>]	difficulty for one faction only
+/pvpbot playstyle list	the playstyles: aggressive, safe, defensive, balanced, adaptive
+/pvpbot playstyle <style> <bot|all|latest|faction <name>|random[...]>	give bots a playstyle
+/pvpbot playstyle clear <bots>	bots back to the default playstyle
+/pvpbot playstyle faction <faction> <style|clear>	a playstyle for a whole faction
+/pvpbot randomplaystyle <bots>	a random playstyle for each bot
+/pvpbot randomplaystylechances [list|reset|<style> <weight>]	the odds of each playstyle when picked at random
+/pvpbot view inventory|enderchest <bot>	a bot's bag or ender chest, live and editable
+/pvpbot techniques [bot <bot>|faction <faction>] [<technique> <value>]	turn techniques (crits, w-tap, pearls...) on or off, everywhere or per bot/faction
+/pvpbot skills [bot]	each technique's skill level and odds
+/pvpbot set skill-<technique> <1-5|0>	one technique's skill (0 = follow the technique knob)
+/pvpbot faction create|disband <name>	make or remove a faction
+/pvpbot faction join|leave <faction> <member>	add a bot or player to a faction, or take them out
+/pvpbot faction hostile|peace|ally|unally <a> <b>	make two factions enemies, neutral or allies
+/pvpbot faction leader <faction> <player|bot|clear>	who leads a faction (formations form round them)
+/pvpbot faction follow <faction> <target|stop> [shape] [size] [option=value...]	a whole faction follows someone in formation
+/pvpbot faction goto <faction> <x y z|player|stop|status> [shape] [size] [option=value...] [then attack <target>|then hold]	a whole faction marches somewhere, then attacks or holds
+/pvpbot faction formation <faction> <shape> [size] [option=value...] | <option=value...> | clear	a faction's marching formation
+/pvpbot faction skin <faction> <account>|stop	every bot of a faction wears one account's skin
+/pvpbot faction skin list	the factions' skins
+/pvpbot faction info|list	one faction's members and relations, or every faction
+/pvpbot overfaction create|disband <name>	make or remove an alliance of factions
+/pvpbot overfaction add <overfaction> <faction>	put a faction into an alliance
+/pvpbot overfaction remove <faction>	take a faction out of its alliance
+/pvpbot overfaction hostile|peace <overfaction|faction> <overfaction|faction>	make alliances (or factions) enemies or at peace
+/pvpbot overfaction info|list	one alliance's factions, or every alliance
+/pvpbot job pos1 | pos2	corners of the work area (or use a WorldEdit selection)
+/pvpbot job chest [id]	the chest you look at: where crews empty bags / take blocks
+/pvpbot job mine|fell|farm <bots> [area=x1,y1,z1,x2,y2,z2] [chest=x,y,z]	bots mine, cut trees or farm an area, emptying bags into a chest
+/pvpbot job build <file> <bots> [rotate=0|90|180|270] [mode=supplied|survival] [at=x,y,z]	bots build a .litematic schematic block by block
+/pvpbot job stop <bots> | job list	bots stop working, or the jobs going now
+/pvpbot surround <bots> <target> [radius] [tighten]	radius 4-32 (default 8), tighten in blocks a second (default 0)
+/pvpbot surround stop <bots> [standdown]	end a surround (standdown: they lower weapons)
+/pvpbot rank create <faction> <rank> [order]	1 = the highest rank (default: after the others)
+/pvpbot rank set <faction> <rank> position <beside|front|ranks>	where a rank stands in formation
+/pvpbot rank set <faction> <rank> kit <kit|none>	the kit a rank wears
+/pvpbot rank set <faction> <rank> order <n>	where a rank comes in the order
+/pvpbot rank give <faction> <rank> <member|all|latest|random ...>	give members a rank
+/pvpbot rank clear <member>	take a member's rank away
+/pvpbot rank list <faction>	a faction's ranks
+/pvpbot rank of <member>	a member's rank
+/pvpbot kit	in-game: the kits menu
+/pvpbot kit save <name> [frombot]	save your inventory (or a bot's) as a kit
+/pvpbot kit edit <name>	the kit editor; a new name makes an empty kit
+/pvpbot kit rename <kit> <new name>	rename a kit
+/pvpbot kit give <kit> <player|bot|all|latest|faction <name>|...>	give a kit to players or bots
+/pvpbot kit givefaction <kit> <faction|all|...>	give a kit to every bot of a faction
+/pvpbot kit delete <name>	delete a kit
+/pvpbot kit list	every saved kit
+/pvpbot preset [name]	switch to a settings preset, or show which is on
+/pvpbot preset save <name>	save the current settings as a preset
+/pvpbot preset delete <name>	delete a preset
+/pvpbot preset off	no preset: settings from config.yml
+/pvpbot script create <name>	a new command script
+/pvpbot script add <name> <command>	add a command line to a script
+/pvpbot script show <name>	a script's lines
+/pvpbot script remove <name> <line>	remove one line from a script
+/pvpbot script delete <name>	delete a script
+/pvpbot script run <name> [args...]	run a script ({1}, {2}... take the args)
+/pvpbot script list	every script
+/pvpbot debug <bot> [invulnerable <true|false>]	a bot's internal state; force its invulnerable flag
+/pvpbot givebow <bot|latest|faction <name>|all>	a bow and arrows for a bot
+/pvpbot drop <bot> <item> [amount]	the bot throws an item down
+/pvpbot flow	shared route maps: how many, how big, how often used
+/pvpbot clearplayerdata	delete saved data files of bot names not spawned now
+/pvpbot owner set <bot> <player> | clear <bot> | list [player] | help	player-owned bots, taking orders in chat
+/pvpbot resetattr <player|bot>	attributes back to vanilla
+/pvpbot mount <bots> <horse|camel|happy_ghast|off> [armor=<tier>] [color=<coat>] [harness=<colour>]	a ready mount under each bot (or off); horse armour, coat, ghast harness
+/pvpbot control <bot> forward|back|left|right [seconds] | stop | jump [hold|off] | sneak|sprint [on|off]	drive a bot by hand, its AI set aside: walk, jump, sneak, sprint
+/pvpbot control <bot> look <yaw> <pitch> | look at <player|x y z> | turn <degrees>	where a controlled bot looks
+/pvpbot control <bot> attack [once|hold [ticks]|stop] | use [once|hold|stop] | slot <1-9> | drop [all]	a controlled bot's hands: swing at what it looks at, use the held item
+/pvpbot control <bot> info | release	what it's holding down; give it back to its own AI
+/pvpbot crowd spawn <count> [radius] [group=<name>] [kit=<kit>] [armor=<tier>] [hold=<item>] [offhand=<item>] [skin=pool|default|online|<name>]	extras that look like players (mannequins): thousands, no fighting, a fraction of a bot's cost
+/pvpbot crowd goto <player|x y z> | follow <player> | wander [radius] | stop | tp <player|x y z>	move a crowd: they keep their places marching (group= for one group)
+/pvpbot crowd emote <hop|sneak|punch|cheer|wave|dance|nod|spin|salute|glance|none> [seconds] | look <player|off> | speed <slow|walk|sprint|n>	what the crowd does where it stands
+/pvpbot crowd promote <count|all> [kit=<kit>] | standins <radius|off> [kit=<kit>]	members become real bots where they stand (nearest first) - or by themselves when a player comes close
+/pvpbot crowd list | clear [group=<name>]	the groups and how many; remove them
+/pvpbot faction banner <faction>	the banner in your hand becomes the faction's (shields, bearers, posts)
+/pvpbot behaviours [bot]	what a bot does with its tick, in priority order
+/pvpbot swapcheck	whether attribute swapping works here; tests it again
+/ghost record <name>	start recording your movement
+/ghost stoprecord	stop recording
+/ghost spawn <name> <recording> [skin:<name>|skin:none] [line1|line2|...]	a ghost replaying a recording
+/ghost stare <name> [skin:<name>|skin:none] [line1|line2|...]	a ghost that stands and stares
+/ghost remove <name>	remove a ghost
+/ghost list	the ghosts out now
+/ghost recordings	the saved recordings
+# top
+spawn	spawn bots: a name, a count, or names from a table
+remove	remove one bot
+removeall	remove every bot
+list	the bots and what they're doing
+attack	send bots after a target
+fight	two bots fight each other
+follow	bots follow someone, in formation
+formation	formation shapes - on its own, a clickable menu
+battle	battle formations: shield wall, phalanx, testudo, wedge, skirmish; orders and volleys
+parley	two sides face each other, leaders talk, a blow or an order starts the fight
+horn	horn calls: one per goat-horn tune, give yourself all eight
+ceremony	guard of honour, ceremonial volley, procession
+drill	parade orders: halt, march, face left/right/about, present, kneel
+cheer	bots cheer a player - or hold shields up for a speech
+guard	bots guard a spot
+path	patrol paths: create, waypoints, assign
+stop	stop what bots are doing
+pause	freeze bots' AI
+resume	unfreeze bots' AI
+set	change a setting for all bots
+settings	the settings menu
+debug	a bot's internal state
+diagnose	why a bot or player can't fight or be hurt
+givebow	a bow and arrows for a bot
+drop	a bot throws an item down
+faction	factions: create, join, hostile, leader, goto, banner
+preset	switch the settings preset (easy ... expert)
+overfaction	alliances of factions
+rank	faction ranks: order, position, kit
+siege	siege kit: TNT sappers, ladders, wall defenders
+control	drive a bot by hand: walk, jump, look, swing, use
+crowd	crowds of extras: thousands of player-like mannequins that march, follow, cheer
+surround	bots ring a target, then close in
+skills	skill level and odds per technique
+flow	shared route maps report
+script	command scripts
+kit	kits: save, edit, give
+reload	reload config.yml and messages.yml
+tp	teleport bots - also through a portal or by pearl
+retreat	bots fall back
+hide	bots hide from enemies
+restock	bots regear from a box or ender chest
+arena	bot vs bot arena with a stats report
+debugview	floating text: what a bot is doing
+stats	kills, deaths, accuracy
+clearplayerdata	delete saved data of old bot names
+owner	player-owned bots
+resetattr	attributes back to vanilla
+tether	bots escort a target around its leader
+job	work: mine, fell, farm, build schematics
+mount	bots on horses, camels or happy ghasts
+behaviours	what a bot does each tick, in order
+swapcheck	does attribute swapping work here
+difficulty	difficulty knobs and presets
+playstyle	bots' playstyles
+randomplaystyle	a random playstyle each
+randomplaystylechances	weights for random playstyles
+menu	the menus: bots, kits, factions, presets, settings
+view	a bot's inventory or ender chest
+techniques	techniques on or off
+record	start recording your movement
+stoprecord	stop recording
+stare	a ghost that stands and stares
+recordings	the saved recordings

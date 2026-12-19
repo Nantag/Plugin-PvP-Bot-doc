@@ -1,0 +1,83 @@
+---
+title: Battles and sieges
+section: Features
+order: 22
+new: true
+lead: Field formations with orders and volleys, siege crews, parleys, horn calls and ceremonies.
+---
+<p class="status"><a class="badge" href="next-update.html">Next update</a> Not in the Modrinth download yet.</p>
+<p>These build on <a href="factions.html">factions and formations</a>. <code>&lt;bots&gt;</code> is any
+<a href="selectors.html">selector</a>; <code>mine</code> means the bots following you.</p>
+
+<h2>Battle formats</h2>
+<pre><code>/pvpbot battle faction red shieldwall width=12
+/pvpbot battle faction red advance
+/pvpbot battle faction red volley
+/pvpbot battle faction red charge</code></pre>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Format</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><code>shieldwall</code></td><td>One shoulder-to-shoulder rank of shields, archers behind.</td></tr>
+<tr><td><code>phalanx</code></td><td>The same, tighter, with spears close behind.</td></tr>
+<tr><td><code>testudo</code></td><td>A closed square of shields facing out on every side, archers inside.</td></tr>
+<tr><td><code>wedge</code></td><td>A point to charge with.</td></tr>
+<tr><td><code>skirmish</code></td><td>Spread wide, so a crystal, TNT or a mace catches one bot, not five.</td></tr>
+<tr><td><code>choke</code></td><td>Holds a narrow gap.</td></tr>
+<tr><td><code>auto</code></td><td>Picks a format from the bots' gear.</td></tr>
+</tbody></table></div>
+<p>Nobody leaves their place to chase: the front rank lowers its shields only to strike, the second rank strikes past it, and archers loose together, lobbed over the front rank. Options: <code>width=N</code>, <code>at x y z</code>, <code>facing=yaw</code>.</p>
+
+<h3>Orders</h3>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Order</th><th>What the line does</th></tr></thead>
+<tbody>
+<tr><td><code>hold</code>, <code>advance</code>, <code>fallback</code></td><td>Stand, step forward, step back, keeping formation.</td></tr>
+<tr><td><code>charge</code></td><td>Break formation and attack.</td></tr>
+<tr><td><code>reform</code></td><td>Get back into formation.</td></tr>
+<tr><td><code>flank [left|right]</code></td><td>Swing round the enemy's side.</td></tr>
+<tr><td><code>reserve</code></td><td>Hold back as a reserve.</td></tr>
+<tr><td><code>volley</code>, <code>volleys</code>, <code>atwill</code></td><td>One volley, volleys on a beat, or archers fire freely.</td></tr>
+<tr><td><code>here</code>, <code>info</code>, <code>end</code></td><td>Move the formation to you, show its state, end it.</td></tr>
+</tbody></table></div>
+<p>With <code>battle-aftermath</code> on, a line that wins gathers the dropped gear and kneels where its dead fell.
+<code>balance-targets</code> spreads fighters across several enemies by gear, and <code>bodyguard</code> makes bots
+following a player step between them and whoever goes for them.</p>
+
+<h2>Sieges</h2>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/pvpbot siege &lt;bots&gt; equip sapper|ladders|defender</code></td><td>Hand out the kit for the job (vanilla items only).</td></tr>
+<tr><td><code>/pvpbot siege &lt;bots&gt; breach [x y z]</code></td><td>Sappers carry TNT to the wall and blow it.</td></tr>
+<tr><td><code>/pvpbot siege &lt;bots&gt; ladders [x y z]</code></td><td>Ladder crews climb the wall.</td></tr>
+<tr><td><code>/pvpbot siege &lt;bots&gt; defend [radius]</code></td><td>Defenders knock ladders down and pour lava down them.</td></tr>
+<tr><td><code>/pvpbot siege &lt;bots&gt; stop|info</code></td><td>Call it off; show the state.</td></tr>
+</tbody></table></div>
+
+<h2>Before and after the fight</h2>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/pvpbot parley &lt;factionA&gt; &lt;factionB&gt; [gap=N]</code></td><td>Two sides drawn up facing each other while the leaders talk. A blow or <code>parley fight</code> starts the battle; <code>parley end</code> sends them home.</td></tr>
+<tr><td><code>/pvpbot surround &lt;bots&gt; &lt;target&gt; [radius] [tighten]</code></td><td>Ring a target, then close in a few blocks a second. <code>surround stop &lt;bots&gt; standdown</code> lowers weapons.</td></tr>
+<tr><td><code>/pvpbot drill &lt;bots&gt; halt|march|left|right|about|front|attention|ease|present|kneel</code></td><td>Parade-ground orders.</td></tr>
+<tr><td><code>/pvpbot ceremony &lt;bots&gt; honour|volley|procession [for &lt;player&gt;]</code></td><td>Guard of honour, ceremonial volley, procession with banners.</td></tr>
+<tr><td><code>/pvpbot cheer &lt;bots&gt; [seconds] [for &lt;player&gt;] [hold]</code></td><td>Cheer a player; <code>hold</code> keeps shields up for a speech.</td></tr>
+</tbody></table></div>
+
+<h2>Horn calls</h2>
+<p>With <code>horn-orders</code> on, a goat horn blown by whoever commands bots is an order, by its tune. Yearn is the
+retreat. <code>/pvpbot horn list</code> shows all eight; <code>/pvpbot horn give</code> hands you one of each.</p>
+
+<h2>Ranks</h2>
+<div class="table-wrap"><table class="cmds">
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/pvpbot rank create &lt;faction&gt; &lt;rank&gt; [order]</code></td><td>A rank; 1 is the highest.</td></tr>
+<tr><td><code>/pvpbot rank set &lt;faction&gt; &lt;rank&gt; position beside|front|ranks</code></td><td>Where it stands in formation.</td></tr>
+<tr><td><code>/pvpbot rank set &lt;faction&gt; &lt;rank&gt; kit &lt;kit|none&gt;</code></td><td>The kit it wears.</td></tr>
+<tr><td><code>/pvpbot rank give &lt;faction&gt; &lt;rank&gt; &lt;member|all|latest|random ...&gt;</code></td><td>Give members a rank.</td></tr>
+<tr><td><code>/pvpbot rank list &lt;faction&gt;</code>, <code>rank of &lt;member&gt;</code>, <code>rank clear &lt;member&gt;</code></td><td>Look ranks up, take one away.</td></tr>
+</tbody></table></div>
+<p><code>/pvpbot faction banner &lt;faction&gt;</code> makes the banner in your hand the faction's: on shields, on bearers
+and on posts.</p>

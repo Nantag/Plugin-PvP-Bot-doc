@@ -2,86 +2,149 @@
 title: Home
 section: Getting started
 order: 0
-lead: AI-driven PvP bots for Paper and Spigot servers.
+lead: AI-driven PvP bots for Paper, Spigot and Fabric servers.
 hero: true
 ---
-<header class="intro">
-  <p class="eyebrow">Paper &amp; Spigot · 1.21.11, 26.2 and 26.3</p>
-  <h1>PvpBot</h1>
-  <p class="lead">Bots that join your server as real players and fight the way people do: jump crits, shields, the
-  mace, bows, pearls, cobwebs and water buckets. Built to train against and record with, not to win every fight.</p>
-  <p class="actions">
-    <a class="btn primary" href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Download on Modrinth</a>
-    <a class="btn" href="quick-start.html">Quick start</a>
-  </p>
-</header>
+<section class="hero">
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Paper · Spigot · Fabric — 1.21.11 to 26.4</p>
+      <h1>PvpBot<span class="glint">Bots that fight like people</span></h1>
+      <p class="lead">Real players with no client attached. They jump-crit, block, pearl, mace-dive and bridge, march in
+      formations, fight in armies that hold or break, and work your mines. Built to train against and record with, not
+      to win every fight.</p>
+      <p class="actions">
+        <a class="btn primary" href="#download">Download</a>
+        <a class="btn" href="quick-start.html">Quick start</a>
+        <a class="btn" href="command-explorer.html">Browse commands</a>
+      </p>
+    </div>
+    <div class="term" id="term" aria-label="Example commands">
+      <div class="term-bar"><i></i><i></i><i></i><span>SERVER CONSOLE</span></div>
+      <div class="term-body"></div>
+    </div>
+  </div>
+</section>
 
-<h2>What it is</h2>
-<p>A PvpBot bot is a <strong>player with no client attached</strong>. To the server and every other plugin it is a
-person like anyone else: it has an inventory, armour, hunger, potion effects and a skin, and it takes knockback and
-damage the vanilla way.</p>
-<p>Nothing it does is frame-perfect. One <code>skill</code> dial, from 0 to 100, sets how quickly it reacts, how well it
-times a swing and how far off its aim lands, and it splits into <a href="difficulty.html">knobs</a> when you want finer
-control. Even at 100 there is a gap to play around. Bots read you, space, bait and tilt like people, know 27 mace and
-spear techniques, regear from an ender chest, march in formations and fight in armies that hold or break. And there's a
-menu for every setting.</p>
-
-<h2>The manual</h2>
-<div class="index">
-  <section>
-    <p class="index-h">Getting started</p>
-    <dl>
-      <dt><a href="installation.html">Installation</a></dt><dd>Which jar to use, requirements, compatible plugins.</dd>
-      <dt><a href="quick-start.html">Quick start</a></dt><dd>A first bot, a first fight, a first faction.</dd>
-      <dt><a href="next-update.html">Next update</a></dt><dd>Finished on GitHub, not on Modrinth yet.</dd>
-    </dl>
-  </section>
-  <section>
-    <p class="index-h">Reference</p>
-    <dl>
-      <dt><a href="commands.html">Commands</a></dt><dd>Every <code>/pvpbot</code> and <code>/ghost</code> command.</dd>
-      <dt><a href="selectors.html">Selectors</a></dt><dd>Ordering one bot, a faction or a random group.</dd>
-      <dt><a href="settings.html">Settings</a></dt><dd>All 215 options, with defaults and limits.</dd>
-      <dt><a href="addons.html">Add-on API</a></dt><dd>Teach bots to use another plugin's gear.</dd>
-    </dl>
-  </section>
-  <section>
-    <p class="index-h">Features</p>
-    <dl>
-      <dt><a href="difficulty.html">Difficulty and playstyles</a></dt><dd>Skill knobs, presets, playstyles, human habits.</dd>
-      <dt><a href="combat.html">Combat</a></dt><dd>Aim, senses, melee, mace, elytra mace, cart PvP, bows, survival.</dd>
-      <dt><a href="techniques.html">Mace and spear techniques</a></dt><dd>27 moves, each its own switch.</dd>
-      <dt><a href="movement.html">Movement</a></dt><dd>Pathfinding, bridging, boats, guards and patrols.</dd>
-      <dt><a href="factions.html">Factions</a></dt><dd>War, peace, alliances, formations, marches and armies.</dd>
-      <dt><a href="regear.html">Regearing</a></dt><dd>Restocking from an ender chest or a shulker box.</dd>
-      <dt><a href="menus.html">Menus</a></dt><dd>Every setting, bot, kit and faction in a menu.</dd>
-      <dt><a href="kits-and-presets.html">Kits and presets</a></dt><dd>Saved loadouts and difficulty profiles.</dd>
-      <dt><a href="scripts.html">Scripts</a></dt><dd>Whole scenarios saved under a name.</dd>
-      <dt><a href="companions.html">Companions</a></dt><dd>Bots a player orders around in chat.</dd>
-      <dt><a href="skins.html">Skins and names</a></dt><dd>Real or random skins, themed name tables.</dd>
-      <dt><a href="ghosts.html">Ghosts</a></dt><dd>Scenery NPCs that replay a path or watch you.</dd>
-    </dl>
-  </section>
-  <section>
-    <p class="index-h">Help</p>
-    <dl>
-      <dt><a href="troubleshooting.html">Troubleshooting</a></dt><dd>Bots that are immortal, stuck or won't attack.</dd>
-      <dt><a href="arena.html">Arena, stats and debug view</a></dt><dd>Test settings, keep score, see what a bot thinks.</dd>
-      <dt><a href="spigot.html">Spigot edition</a></dt><dd>What differs from the Paper build.</dd>
-      <dt><a href="benchmarks.html">Benchmarks</a></dt><dd>How many bots a server can handle.</dd>
-    </dl>
-  </section>
+<div class="stats">
+  <div class="stat"><b><span>{{stat:settings}}</span></b><small>Settings</small></div>
+  <div class="stat"><b><span>{{stat:commands}}</span></b><small>Commands</small></div>
+  <div class="stat"><b><span>{{stat:techniques}}</span></b><small>Mace &amp; spear moves</small></div>
+  <div class="stat"><b><span>{{stat:editions}}</span></b><small>Editions</small></div>
+  <div class="stat"><b><span>{{stat:versions}}</span></b><small>Minecraft versions</small></div>
 </div>
 
-<h2>At a glance</h2>
-<div class="table-wrap">
-<table class="facts">
-<tbody>
-<tr><th>Servers</th><td>Paper 1.21.11, 26.2 and 26.3, Spigot 1.21.11, 26.2 and 26.3 (one jar each)</td></tr>
-<tr><th>Commands</th><td><code>/pvpbot</code> (alias <code>/bot</code>) and <code>/ghost</code></td></tr>
-<tr><th>Permission</th><td><code>pvpbot.admin</code>, ops by default (<code>pvpbot.stats</code> for <code>/pvpbot stats</code>, everyone by default)</td></tr>
-<tr><th>Dependencies</th><td>None. SkinsRestorer is used if it is installed.</td></tr>
-<tr><th>Download</th><td><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">modrinth.com/plugin/pvp-bot-plugin-pvpbp</a></td></tr>
-</tbody>
-</table>
+<div class="wrap">
+
+<section class="sec reveal">
+  <div class="sec-h">
+    <div><p class="kicker">What it does</p><h2>One bot, a whole war</h2></div>
+    <p>A bot is a player to the server and every plugin: inventory, armour, hunger, effects, a skin, vanilla knockback.
+    One <code>skill</code> dial sets how good it is, and splits into knobs when you want more control.</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="combat.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg></div>
+      <span class="card-t">Combat that reads you</span><p>Crits, w-taps, shields, bows, cobwebs, water buckets, totems and elytra maces. Aim decides hits.</p><span class="more">Combat →</span></a>
+    <a class="card" href="techniques.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 22v-4M4.9 4.9l4.2 4.2M19.1 19.1l-2.8-2.8M2 12h6M22 12h-4M4.9 19.1l4.2-4.2M19.1 4.9l-2.8 2.8"/></svg></div>
+      <span class="card-t">27 mace &amp; spear moves</span><p>Breach swaps, stun slams, pearl catches, apex dashes, each with its own switch and skill level.</p><span class="more">Techniques →</span></a>
+    <a class="card" href="battles.html"><span class="badge">Next</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <span class="card-t">Battles &amp; sieges</span><p>Shield walls, phalanxes, testudo, volleys, TNT sappers, ladders, parleys and horn calls.</p><span class="more">Battles →</span></a>
+    <a class="card" href="factions.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg></div>
+      <span class="card-t">Factions &amp; formations</span><p>War, peace and alliances. Marches in formation, uniforms, leaders, ranks and banners.</p><span class="more">Factions →</span></a>
+    <a class="card" href="crowds.html"><span class="badge">Next</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-4 3.5-4S22 18 22 20"/></svg></div>
+      <span class="card-t">Crowds &amp; hand control</span><p>Thousands of player-like extras that march and cheer, and any bot driven by hand.</p><span class="more">Crowds →</span></a>
+    <a class="card" href="jobs.html"><span class="badge">Next</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4l6 6-3 3-6-6zM11 7 3 15v6h6l8-8"/></svg></div>
+      <span class="card-t">Jobs</span><p>Crews that mine, fell trees, farm and build <code>.litematic</code> schematics block by block.</p><span class="more">Jobs →</span></a>
+  </div>
+</section>
+
+<section class="sec reveal" id="download">
+  <div class="sec-h">
+    <div><p class="kicker">Download</p><h2>Pick your server</h2></div>
+    <p>Each jar fits one platform and one Minecraft version, since bots are made with server internals.</p>
+  </div>
+  <div class="picker" id="picker">
+    <div>
+      <p class="opt-h">Edition</p>
+      <div class="seg"><button type="button" data-ed="paper">Paper</button><button type="button" data-ed="spigot">Spigot</button><button type="button" data-ed="fabric">Fabric</button></div>
+      <p class="opt-h">Minecraft</p>
+      <div class="seg" id="pick-mc"></div>
+    </div>
+    <div class="pick-out"></div>
+  </div>
+</section>
+
+<section class="sec reveal">
+  <div class="sec-h">
+    <div><p class="kicker">Tools</p><h2>Built for server owners</h2></div>
+    <p>Two pages that do the typing for you.</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="command-explorer.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg></div>
+      <span class="card-t">Command explorer</span><p>Every command, searchable and filtered by group, one click to copy.</p><span class="more">Open →</span></a>
+    <a class="card" href="config-builder.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+      <span class="card-t">Config builder</span><p>Change any setting with toggles and fields, get the <code>/pvpbot set</code> lines to paste.</p><span class="more">Open →</span></a>
+    <a class="card" href="whats-new.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <span class="card-t">What's new</span><p>Every release so far, and what's finished but not in the download yet.</p><span class="more">Changelog →</span></a>
+  </div>
+</section>
+
+<section class="sec reveal">
+  <div class="sec-h"><div><p class="kicker">The manual</p><h2>Everything, page by page</h2></div></div>
+  <div class="index">
+    <section>
+      <p class="index-h">Getting started</p>
+      <dl>
+        <dt><a href="installation.html">Installation</a></dt><dd>Which jar, requirements, compatible plugins.</dd>
+        <dt><a href="quick-start.html">Quick start</a></dt><dd>A first bot, a first fight, a first faction.</dd>
+        <dt><a href="whats-new.html">What's new</a></dt><dd>The changelog.</dd>
+        <dt><a href="next-update.html">Next update</a></dt><dd>Finished on GitHub, not on Modrinth yet.</dd>
+      </dl>
+    </section>
+    <section>
+      <p class="index-h">Reference</p>
+      <dl>
+        <dt><a href="commands.html">Commands</a></dt><dd>Every command, explained.</dd>
+        <dt><a href="command-explorer.html">Command explorer</a></dt><dd>Search and copy.</dd>
+        <dt><a href="selectors.html">Selectors</a></dt><dd>One bot, a faction or a random group.</dd>
+        <dt><a href="settings.html">Settings</a></dt><dd>Every option, defaults and limits.</dd>
+        <dt><a href="config-builder.html">Config builder</a></dt><dd>Settings to commands.</dd>
+        <dt><a href="addons.html">Add-on API</a></dt><dd>Teach bots another plugin's gear.</dd>
+      </dl>
+    </section>
+    <section>
+      <p class="index-h">Features</p>
+      <dl>
+        <dt><a href="difficulty.html">Difficulty</a></dt><dd>Knobs, presets, playstyles.</dd>
+        <dt><a href="combat.html">Combat</a></dt><dd>Aim, senses, melee, mace, bows.</dd>
+        <dt><a href="techniques.html">Techniques</a></dt><dd>27 moves.</dd>
+        <dt><a href="factions.html">Factions</a></dt><dd>Formations, marches, armies.</dd>
+        <dt><a href="battles.html">Battles and sieges</a></dt><dd>Formats, orders, volleys.</dd>
+        <dt><a href="movement.html">Movement</a></dt><dd>Paths, bridging, patrols.</dd>
+        <dt><a href="mounts.html">Mounts</a></dt><dd>Horses, camels, happy ghasts.</dd>
+        <dt><a href="crowds.html">Crowds and control</a></dt><dd>Extras, driving a bot.</dd>
+        <dt><a href="jobs.html">Jobs</a></dt><dd>Mine, fell, farm, build.</dd>
+      </dl>
+    </section>
+    <section>
+      <p class="index-h">More</p>
+      <dl>
+        <dt><a href="regear.html">Regearing</a></dt><dd>Ender chest and shulker restocks.</dd>
+        <dt><a href="menus.html">Menus</a></dt><dd>Every setting in a chest.</dd>
+        <dt><a href="kits-and-presets.html">Kits and presets</a></dt><dd>Loadouts and profiles.</dd>
+        <dt><a href="companions.html">Companions</a></dt><dd>Bots players order in chat.</dd>
+        <dt><a href="troubleshooting.html">Troubleshooting</a></dt><dd>Immortal, stuck, passive bots.</dd>
+        <dt><a href="fabric.html">Fabric edition</a></dt><dd>The mod version.</dd>
+      </dl>
+    </section>
+  </div>
+</section>
+
+<section class="cta reveal">
+  <h2>Spawn your first bot in a minute</h2>
+  <p>Drop the jar in, restart, type <code>/pvpbot spawn</code>. The quick start takes you from there to a faction war.</p>
+  <p class="actions"><a class="btn primary" href="quick-start.html">Quick start</a><a class="btn" href="installation.html">Installation</a></p>
+</section>
+
 </div>

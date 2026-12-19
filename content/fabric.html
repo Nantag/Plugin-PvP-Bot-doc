@@ -1,0 +1,39 @@
+---
+title: Fabric edition
+section: Help
+order: 22
+new: true
+lead: The same bots as a Fabric mod, for dedicated servers and for singleplayer or LAN.
+---
+<p class="status"><a class="badge" href="next-update.html">Next update</a> Not in the Modrinth download yet.</p>
+
+<h2>Jars</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Minecraft</th><th>Jar</th><th>Fabric API</th><th>Java</th></tr></thead>
+<tbody>
+<tr><td>26.4</td><td><code>PvpBot-Fabric-3.0.1+26.4.jar</code></td><td>0.169.4+26.4</td><td>25</td></tr>
+<tr><td>26.3</td><td><code>PvpBot-Fabric-3.0.1+26.3.jar</code></td><td>0.169.4+26.3</td><td>25</td></tr>
+<tr><td>26.2</td><td><code>PvpBot-Fabric-3.0.1.jar</code></td><td>0.161.1+26.2</td><td>25</td></tr>
+<tr><td>1.21.11</td><td><code>PvpBot-Fabric-3.0.1+1.21.11.jar</code></td><td>0.141.7+1.21.11</td><td>21</td></tr>
+</tbody></table></div>
+<p>It needs Fabric Loader 0.20.1 or newer and Fabric API for that version. Put both in <code>mods/</code>.</p>
+
+<h2>Where it runs</h2>
+<ul>
+  <li><strong>On a dedicated Fabric server.</strong> Players join with plain vanilla clients; nothing is needed on their side.</li>
+  <li><strong>In your own Fabric client</strong>, for singleplayer and LAN. Type the same <code>/pvpbot</code> commands
+  in chat, with cheats on or opped on LAN.</li>
+</ul>
+
+<h2>Same bots, same settings</h2>
+<p>The combat AI, navigation, factions, battles, jobs and crowds run the same code as on Paper. <code>config.yml</code>,
+<code>skills.yml</code>, kits, presets, factions and the rest have the same keys and defaults, in
+<code>config/pvpbot/</code>.</p>
+<ul>
+  <li><strong>Dedicated server:</strong> everything is in <code>config/pvpbot/</code>, like a Paper plugin folder.</li>
+  <li><strong>Singleplayer / LAN:</strong> settings, kits, scripts, ranks, skills, messages, stats and the skin cache
+  are shared by every world. Each world keeps its own bots, factions, owners, paths and ghost recordings in
+  <code>config/pvpbot/worlds/&lt;save folder&gt;/</code>.</li>
+</ul>
+<div class="callout"><span class="t">Plugins</span>A Fabric server has no Bukkit plugins, so the
+<a href="addons.html">add-on API</a> and plugin integrations (SkinsRestorer, WorldGuard and the like) are Paper only.</div>

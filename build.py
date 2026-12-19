@@ -35,6 +35,12 @@ ICON_SUN = _SVG.format(cls=' class="i-sun"', body='<circle cx="12" cy="12" r="4"
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' "
            "fill='%23a3302a'/%3E%3Cpath d='M11 24V8h6.5a4.5 4.5 0 0 1 0 9H11' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E")
 SECTIONS = ["Getting started", "Reference", "Features", "Help"]
+# The brand mark: two crossed blades over a shield, in the accent gradient.
+BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">'
+              '<stop offset="0" stop-color="#ff4747"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>'
+              '<path d="M16 2.5 27 6.5v8.2c0 7-4.6 12.2-11 14.8C9.6 26.9 5 21.7 5 14.7V6.5z" fill="url(#bm)" opacity=".18" stroke="url(#bm)" stroke-width="1.6"/>'
+              '<path d="m10 9 12 12M22 9 10 21" stroke="url(#bm)" stroke-width="2.6" stroke-linecap="round"/>'
+              '<path d="m8.5 19.5 4 4M23.5 19.5l-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>')
 
 
 def parse(path):
@@ -56,6 +62,7 @@ def parse(path):
         "order": int(meta.get("order", "100")),
         "lead": meta.get("lead", ""),
         "hero": meta.get("hero", "") == "true",
+        "new": meta.get("new", "") == "true",
         "body": body.strip(),
     }
 
@@ -131,6 +138,56 @@ def settings_tables():
     return tables
 
 
+# ---- data for the command explorer and the config builder -------------------------------------
+
+def released_words():
+    """First words of the /pvpbot commands the released Commands page documents."""
+    text = (CONTENT / "commands.html").read_text(encoding="utf-8")
+    # the first words /pvpbot answered to in the November 7 release, plus what the Commands page documents
+    nov7 = {"arena", "attack", "clearplayerdata", "debug", "debugview", "diagnose", "difficulty", "drop", "faction", "fight",
+            "follow", "formation", "givebow", "guard", "hide", "kit", "list", "overfaction", "owner", "path", "pause",
+            "preset", "reload", "remove", "removeall", "resetattr", "restock", "resume", "retreat", "script", "set",
+            "settings", "spawn", "stats", "stop", "tether", "tp", "ghost"}
+    return nov7 | set(re.findall(r"/pvpbot ([a-z]+)", text))
+
+
+def commands_data():
+    path = CONTENT / "data" / "commands.txt"
+    if not path.exists():
+        return []
+    released = released_words()
+    out = []
+    top = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# top"):
+            top = True
+            continue
+        if top or not line.strip() or line.startswith("#") or "\t" not in line:
+            continue
+        usage, desc = line.split("\t", 1)
+        words = usage.split()
+        group = words[1] if len(words) > 1 and words[0] == "/pvpbot" else words[0].lstrip("/")
+        out.append({"usage": usage, "desc": desc, "group": group, "next": group not in released})
+    return out
+
+
+def settings_data():
+    schema = json.loads((CONTENT / "data" / "settings-schema.json").read_text(encoding="utf-8"))
+    described = json.loads((CONTENT / "data" / "settings-text.json").read_text(encoding="utf-8"))
+    code_defaults = described.get("_code_defaults", {})
+    nxt = CONTENT / "data" / "settings-next.json"
+    nexts = json.loads(nxt.read_text(encoding="utf-8")) if nxt.exists() else []
+    out = []
+    for e, is_next in [(e, False) for e in schema] + [(e, True) for e in nexts]:
+        d = e.get("default")
+        if d is None:
+            d = code_defaults.get(e["key"])
+        desc = strip_tags(described.get(e["key"]) or (e["help"][:1].upper() + e["help"][1:]))
+        out.append({"key": e["key"], "group": e["group"], "type": e["type"], "min": float(e["min"]), "max": float(e["max"]),
+                    "def": d, "options": e.get("options", []), "desc": desc, "next": is_next})
+    return out
+
+
 # ---- layout -------------------------------------------------------------------------------------
 
 def sidebar(pages, current):
@@ -142,12 +199,13 @@ def sidebar(pages, current):
         out.append(f"<h4>{html.escape(section)}</h4>")
         for p in items:
             cls = ' class="active"' if p is current else ""
-            out.append(f'<a href="{p["url"]}"{cls}>{html.escape(p["title"])}</a>')
+            dot = '<span class="new" title="New in the next update"></span>' if p["new"] else ""
+            out.append(f'<a href="{p["url"]}"{cls}>{html.escape(p["title"])}{dot}</a>')
     return "\n".join(out)
 
 
-HEAD_SCRIPT = ("<script>try{var t=localStorage.getItem('pvpbot-theme');if(t)document.documentElement.setAttribute('data-theme',t)}"
-               "catch(e){}</script>")
+HEAD_SCRIPT = ("<script>var t='dark';try{t=localStorage.getItem('pvpbot-theme')||'dark'}catch(e){}"
+               "document.documentElement.setAttribute('data-theme',t)</script>")
 
 
 def page_html(p, pages, body, toc):
@@ -170,7 +228,9 @@ def page_html(p, pages, body, toc):
         header = (f'<div class="crumb">{html.escape(p["section"])}</div><h1>{html.escape(p["title"])}</h1>'
                   + (f'<p class="lead">{p["lead"]}</p>' if p["lead"] else ""))
     title = "PvpBot documentation" if p["slug"] == "index" else f'{p["title"]} · {SITE_NAME}'
-    next_cls = ' class="active"' if p["slug"] == "next-update" else ""
+    def top(slug, label):
+        return f'<a href="{slug}.html"' + (' class="active"' if p["slug"] == slug else "") + f'>{label}</a>'
+    body_cls = ' class="home"' if p["hero"] else ""
     desc = strip_tags(p["lead"]) or "Documentation for PvpBot, the PvP bot plugin for Paper and Spigot."
     return f"""<!doctype html>
 <html lang="en">
@@ -182,16 +242,23 @@ def page_html(p, pages, body, toc):
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#07070b">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css?v={VERSION}">
 {HEAD_SCRIPT}
 </head>
-<body>
+<body{body_cls}>
+<div class="progress" id="progress"></div>
 <header class="topbar">
   <button class="icon-btn menu-btn" id="menu" aria-label="Menu">{ICON_MENU}</button>
-  <a class="brand" href="index.html">PvpBot<span class="brand-sub">docs</span></a>
+  <a class="brand" href="index.html">{BRAND_MARK}<span class="brand-name">PvpBot</span><span class="brand-sub">docs</span></a>
   <nav class="topnav">
-    <a href="next-update.html"{next_cls}>Next update</a>
+    {top("quick-start", "Quick start")}
+    {top("command-explorer", "Commands")}
+    {top("config-builder", "Config builder")}
+    {top("whats-new", "What's new")}
     <a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Download</a>
   </nav>
   <div class="search">
@@ -212,24 +279,36 @@ def page_html(p, pages, body, toc):
 {body}
 </article>
 {pager}
-<footer class="foot"><span>PvpBot · Paper and Spigot 1.21.11 / 26.2 / 26.3</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
+<footer class="foot"><span>PvpBot · Paper, Spigot and Fabric · 1.21.11, 26.2, 26.3, 26.4</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
 </main>
 <aside class="toc">{toc_html}</aside>
 </div>
-<script src="assets/search-index.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/search-index.js?v={VERSION}"></script>
+<script src="assets/data.js?v={VERSION}"></script>
+<script src="assets/app.js?v={VERSION}"></script>
 </body>
 </html>
 """
 
 
+VERSION = "20261219"
+
+
 def main():
     pages = [parse(f) for f in sorted(CONTENT.glob("*.html"))]
+    cmds = commands_data()
+    sets = settings_data()
+    stats = {"settings": str(len(sets)), "commands": str(len(cmds)), "techniques": "27", "versions": "4", "editions": "3"}
+    (ROOT / "assets" / "data.js").write_text("window.PVPBOT_DATA = " + json.dumps({"commands": cmds, "settings": sets}, ensure_ascii=False)
+                                             + ";\n", encoding="utf-8")
     pages.sort(key=lambda p: (SECTIONS.index(p["section"]) if p["section"] in SECTIONS else 99, p["order"], p["title"]))
     tables = settings_tables()
     index = []
     for p in pages:
         body = re.sub(r"\{\{settings:([a-z-]+)\}\}", lambda m: tables.get(m.group(1), ""), p["body"])
+        body = re.sub(r"\{\{stat:([a-z]+)\}\}", lambda m: stats.get(m.group(1), ""), body)
+        body = body.replace("{{tool:commands}}", '<div class="tool" id="cmd-tool"></div>')
+        body = body.replace("{{tool:config}}", '<div class="tool" id="cfg-tool"></div>')
         taken, toc = set(), []
 
         def add_id(m):

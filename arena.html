@@ -8,16 +8,23 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23a3302a'/%3E%3Cpath d='M11 24V8h6.5a4.5 4.5 0 0 1 0 9H11' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css">
-<script>try{var t=localStorage.getItem('pvpbot-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="theme-color" content="#07070b">
+<meta property="og:title" content="Arena, stats and debug view · PvpBot docs">
+<meta property="og:description" content="Test a setting with repeatable bot duels, keep score of every fight with a bot, and see what a bot is thinking.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261219">
+<script>var t='dark';try{t=localStorage.getItem('pvpbot-theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <header class="topbar">
   <button class="icon-btn menu-btn" id="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="brand" href="index.html">PvpBot<span class="brand-sub">docs</span></a>
+  <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4747"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M16 2.5 27 6.5v8.2c0 7-4.6 12.2-11 14.8C9.6 26.9 5 21.7 5 14.7V6.5z" fill="url(#bm)" opacity=".18" stroke="url(#bm)" stroke-width="1.6"/><path d="m10 9 12 12M22 9 10 21" stroke="url(#bm)" stroke-width="2.6" stroke-linecap="round"/><path d="m8.5 19.5 4 4M23.5 19.5l-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-name">PvpBot</span><span class="brand-sub">docs</span></a>
   <nav class="topnav">
-    <a href="next-update.html">Next update</a>
+    <a href="quick-start.html">Quick start</a>
+    <a href="command-explorer.html">Commands</a>
+    <a href="config-builder.html">Config builder</a>
+    <a href="whats-new.html">What's new</a>
     <a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Download</a>
   </nav>
   <div class="search">
@@ -34,29 +41,37 @@
 <a href="index.html">Home</a>
 <a href="installation.html">Installation</a>
 <a href="quick-start.html">Quick start</a>
+<a href="whats-new.html">What&#x27;s new</a>
 <a href="next-update.html">Next update</a>
 <h4>Reference</h4>
 <a href="commands.html">Commands</a>
+<a href="command-explorer.html">Command explorer</a>
 <a href="selectors.html">Selectors</a>
 <a href="settings.html">Settings</a>
+<a href="config-builder.html">Config builder</a>
 <a href="addons.html">Add-on API</a>
 <h4>Features</h4>
 <a href="difficulty.html">Difficulty and playstyles</a>
 <a href="combat.html">Combat</a>
 <a href="techniques.html">Mace and spear techniques</a>
 <a href="factions.html">Factions</a>
+<a href="battles.html">Battles and sieges<span class="new" title="New in the next update"></span></a>
 <a href="kits-and-presets.html">Kits and presets</a>
 <a href="regear.html">Regearing</a>
 <a href="movement.html">Movement and orders</a>
+<a href="mounts.html">Mounts<span class="new" title="New in the next update"></span></a>
 <a href="menus.html">Menus</a>
 <a href="scripts.html">Scripts</a>
+<a href="jobs.html">Jobs<span class="new" title="New in the next update"></span></a>
 <a href="companions.html">Companions</a>
 <a href="skins.html">Skins and names</a>
+<a href="crowds.html">Crowds and hand control<span class="new" title="New in the next update"></span></a>
 <a href="ghosts.html">Ghosts</a>
 <h4>Help</h4>
 <a href="troubleshooting.html">Troubleshooting</a>
 <a href="arena.html" class="active">Arena, stats and debug view</a>
 <a href="spigot.html">Spigot edition</a>
+<a href="fabric.html">Fabric edition<span class="new" title="New in the next update"></span></a>
 <a href="benchmarks.html">Benchmarks</a>
 </nav>
 <main class="content">
@@ -87,11 +102,12 @@ whole server's PvP. The numbers are kept across restarts in <code>stats.yml</cod
 <code>pvpbot.admin</code>.</p>
 </article>
 <nav class="pager"><a class="prev" href="troubleshooting.html"><small>← Previous</small>Troubleshooting</a><a class="next" href="spigot.html"><small>Next →</small>Spigot edition</a></nav>
-<footer class="foot"><span>PvpBot · Paper and Spigot 1.21.11 / 26.2 / 26.3</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
+<footer class="foot"><span>PvpBot · Paper, Spigot and Fabric · 1.21.11, 26.2, 26.3, 26.4</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
 </main>
 <aside class="toc"><h5>On this page</h5><a href="#arena">Arena</a><a href="#debug-view">Debug view</a><a href="#stats">Stats</a></aside>
 </div>
-<script src="assets/search-index.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/search-index.js?v=20261219"></script>
+<script src="assets/data.js?v=20261219"></script>
+<script src="assets/app.js?v=20261219"></script>
 </body>
 </html>

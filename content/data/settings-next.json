@@ -1,1 +1,569 @@
-[]
+[
+ {
+  "key": "drop-items",
+  "path": "general.drop-items",
+  "group": "general",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "bots drop what they carried (and XP) when they die; false = nothing drops, so kits stay in the arena",
+  "default": null
+ },
+ {
+  "key": "heal-distance-min",
+  "path": "utility.heal-distance-min",
+  "group": "utility",
+  "type": "DOUBLE",
+  "min": "2.0",
+  "max": "64.0",
+  "help": "healing: backs off again only when they get closer than this",
+  "default": null
+ },
+ {
+  "key": "heal-distance",
+  "path": "utility.heal-distance",
+  "group": "utility",
+  "type": "DOUBLE",
+  "min": "2.0",
+  "max": "64.0",
+  "help": "healing: the distance it makes for (each retreat rolls its own around this)",
+  "default": null
+ },
+ {
+  "key": "heal-distance-max",
+  "path": "utility.heal-distance-max",
+  "group": "utility",
+  "type": "DOUBLE",
+  "min": "2.0",
+  "max": "96.0",
+  "help": "healing: closes in again only when they get further than this",
+  "default": null
+ },
+ {
+  "key": "parry-chance",
+  "path": "combat.parry-chance",
+  "group": "combat",
+  "type": "INT",
+  "min": "-1.0",
+  "max": "100.0",
+  "help": "how often it raises its shield to wait out your swing, percent per gap between its own (-1 = by playstyle: 80, defensive 95, aggressive 55)",
+  "default": -1
+ },
+ {
+  "key": "shield-patience",
+  "path": "combat.shield-patience",
+  "group": "combat",
+  "type": "INT",
+  "min": "-1.0",
+  "max": "100.0",
+  "help": "how long it holds the shield up waiting for your swing before it swings first, ticks (-1 = by playstyle: about 28, defensive 45, aggressive 14)",
+  "default": -1
+ },
+ {
+  "key": "shield-approach",
+  "path": "combat.shield-approach",
+  "group": "combat",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "keeps its shield up while closing in out of reach (slow: a blocking walk) - off, it walks in and only blocks in reach",
+  "default": true
+ },
+ {
+  "key": "loot-pickup",
+  "path": "loot.loot-pickup",
+  "group": "loot",
+  "type": "CHOICE",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "which death drops bots pick up: all, only their own faction's and allies' (allies), or only their own (own)",
+  "default": "all",
+  "options": [
+   "all",
+   "allies",
+   "own"
+  ]
+ },
+ {
+  "key": "eased-head",
+  "path": "human.eased-head",
+  "group": "human",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "others see the bot's head follow its real aim the way a person's does, instead of snapping (aim itself is unchanged)",
+  "default": true
+ },
+ {
+  "key": "bot-view-distance",
+  "path": "general.bot-view-distance",
+  "group": "general",
+  "type": "INT",
+  "min": "0.0",
+  "max": "32.0",
+  "help": "each bot's own view distance in chunks (what it keeps loaded and tracks; 0 = the server's) - lower is cheaper",
+  "default": 4
+ },
+ {
+  "key": "skill-breach-swap",
+  "path": "skills.skill-breach-swap",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at breach-swap, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-mace-stun",
+  "path": "skills.skill-mace-stun",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at mace-stun, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-spear-stun-slam",
+  "path": "skills.skill-spear-stun-slam",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at spear-stun-slam, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-pearl-catch",
+  "path": "skills.skill-pearl-catch",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at pearl-catch, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-elytra-drop",
+  "path": "skills.skill-elytra-drop",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at elytra-drop, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-elytra-dive",
+  "path": "skills.skill-elytra-dive",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at elytra-dive, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-apex-dash",
+  "path": "skills.skill-apex-dash",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at apex-dash, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-spear-double-pop",
+  "path": "skills.skill-spear-double-pop",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at spear-double-pop, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-wc-cancel",
+  "path": "skills.skill-wc-cancel",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at wc-cancel, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-combo-break-jump",
+  "path": "skills.skill-combo-break-jump",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at combo-break-jump, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-combo-break-pearl",
+  "path": "skills.skill-combo-break-pearl",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at combo-break-pearl, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-danger-pearl",
+  "path": "skills.skill-danger-pearl",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at danger-pearl, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-crystal-pop",
+  "path": "skills.skill-crystal-pop",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at crystal-pop, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-crystal-seat",
+  "path": "skills.skill-crystal-seat",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at crystal-seat, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-lava-place",
+  "path": "skills.skill-lava-place",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at lava-place, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "skill-rod-pull",
+  "path": "skills.skill-rod-pull",
+  "group": "skills",
+  "type": "INT",
+  "min": "0.0",
+  "max": "5.0",
+  "help": "skill at rod-pull, 1 (fumbles it) to 5 (clean) - the odds are in skills.yml (0 = follow the technique knob)",
+  "default": 0
+ },
+ {
+  "key": "flow-paths",
+  "path": "general.flow-paths",
+  "group": "general",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "bots headed for the same place share one route map built off the main thread, instead of each searching its own",
+  "default": true
+ },
+ {
+  "key": "ai-tiers",
+  "path": "general.ai-tiers",
+  "group": "general",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "idle bots think less often: every 2nd tick with a player within 90 blocks, every 10th with nobody near (anything busy: every tick)",
+  "default": true
+ },
+ {
+  "key": "main-hand",
+  "path": "general.main-hand",
+  "group": "general",
+  "type": "CHOICE",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "which hand bots favour: right, left, or random (left for left-hand-percent of them, the same bot always the same)",
+  "default": "right",
+  "options": [
+   "right",
+   "left",
+   "random"
+  ]
+ },
+ {
+  "key": "left-hand-percent",
+  "path": "general.left-hand-percent",
+  "group": "general",
+  "type": "INT",
+  "min": "0.0",
+  "max": "100.0",
+  "help": "with main-hand random: how many bots in a hundred are left-handed",
+  "default": 10
+ },
+ {
+  "key": "spawn-gear",
+  "path": "general.spawn-gear",
+  "group": "general",
+  "type": "CHOICE",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "what a newly spawned bot carries: none (empty, give it a kit), or random armour, a sword or axe, often a bow, shield and food",
+  "default": "none",
+  "options": [
+   "none",
+   "random"
+  ]
+ },
+ {
+  "key": "join-messages",
+  "path": "general.join-messages",
+  "group": "general",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "show \"<bot> joined the game\" in chat when a bot spawns (off: bots arrive silently)",
+  "default": false
+ },
+ {
+  "key": "leave-messages",
+  "path": "general.leave-messages",
+  "group": "general",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "show \"<bot> left the game\" in chat when a bot is removed (off: bots leave silently)",
+  "default": false
+ },
+ {
+  "key": "bot-advancements",
+  "path": "general.bot-advancements",
+  "group": "general",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "let bots earn advancements (off saves tick time: every item a bot touches checks hundreds of criteria)",
+  "default": false
+ },
+ {
+  "key": "balance-targets",
+  "path": "army.balance-targets",
+  "group": "army",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "a faction facing several enemies spreads its fighters across them by gear instead of piling onto one",
+  "default": true
+ },
+ {
+  "key": "horn-orders",
+  "path": "army.horn-orders",
+  "group": "army",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "a goat horn blown by whoever commands bots is an order, by its tune (/pvpbot horn): charge, hold, retreat...",
+  "default": true
+ },
+ {
+  "key": "battle-aftermath",
+  "path": "army.battle-aftermath",
+  "group": "army",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "after a battle goes quiet, a line gathers the dropped gear, kneels where its dead fell and stands to",
+  "default": true
+ },
+ {
+  "key": "bodyguard",
+  "path": "army.bodyguard",
+  "group": "army",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "bots following a player step between them and whoever goes for them - the two nearest, shields up",
+  "default": true
+ },
+ {
+  "key": "crystal-pvp",
+  "path": "techniques.crystal-pvp",
+  "group": "techniques",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "end crystal PvP: short bursts of crystals on the best seat round the target (needs crystals, obsidian, a totem)",
+  "default": false
+ },
+ {
+  "key": "mace-totem-hand",
+  "path": "techniques.mace-totem-hand",
+  "group": "techniques",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "forecast mace dives; if one would kill and there's no offhand totem, hold a totem in the main hand till it lands",
+  "default": true
+ },
+ {
+  "key": "combo-break",
+  "path": "techniques.combo-break",
+  "group": "techniques",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "caught in a combo: jump out of its rhythm at two hits in a row, pearl out at four (rolled on technique skill)",
+  "default": true
+ },
+ {
+  "key": "attribute-swap-mode",
+  "path": "combat.attribute-swap-mode",
+  "group": "combat",
+  "type": "CHOICE",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "does attribute swapping work here? auto = tested on a bot (the way a client switches slot), on/off = decide it yourself",
+  "default": "auto",
+  "options": [
+   "auto",
+   "on",
+   "off"
+  ]
+ },
+ {
+  "key": "mount",
+  "path": "mounts.mount",
+  "group": "mounts",
+  "type": "CHOICE",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "what the faction rides: none, horse, camel or happy_ghast (spawn them with /pvpbot mount)",
+  "default": "none",
+  "options": [
+   "none",
+   "horse",
+   "camel",
+   "happy_ghast"
+  ]
+ },
+ {
+  "key": "mount-auto",
+  "path": "mounts.mount-auto",
+  "group": "mounts",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "bots get on the nearest free mount of their faction's kind by themselves",
+  "default": true
+ },
+ {
+  "key": "mount-armor",
+  "path": "mounts.mount-armor",
+  "group": "mounts",
+  "type": "CHOICE",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "the armour a horse spawned for a bot wears (/pvpbot mount): none, leather, copper, iron, golden, diamond or netherite",
+  "default": "none",
+  "options": [
+   "none",
+   "leather",
+   "copper",
+   "iron",
+   "golden",
+   "diamond",
+   "netherite"
+  ]
+ },
+ {
+  "key": "mount-color",
+  "path": "mounts.mount-color",
+  "group": "mounts",
+  "type": "CHOICE",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "a spawned horse's coat: random, or one colour for the whole faction",
+  "default": "random",
+  "options": [
+   "random",
+   "white",
+   "creamy",
+   "chestnut",
+   "brown",
+   "black",
+   "gray",
+   "dark_brown"
+  ]
+ },
+ {
+  "key": "mount-harness",
+  "path": "mounts.mount-harness",
+  "group": "mounts",
+  "type": "CHOICE",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "the harness colour of a spawned happy ghast (its banner colour, say)",
+  "default": "black",
+  "options": [
+   "black",
+   "white",
+   "gray",
+   "light_gray",
+   "brown",
+   "red",
+   "orange",
+   "yellow",
+   "lime",
+   "green",
+   "cyan",
+   "light_blue",
+   "blue",
+   "purple",
+   "magenta",
+   "pink"
+  ]
+ },
+ {
+  "key": "recklessness",
+  "path": "behaviour.recklessness",
+  "group": "behaviour",
+  "type": "DOUBLE",
+  "min": "0.0",
+  "max": "1.0",
+  "help": "how much of their own side bots risk with TNT carts: 0 careful (sword first), 0.3 ordinary, 0.75+ reckless (hits allies), 1 maniac",
+  "default": 0.3
+ },
+ {
+  "key": "invisibility",
+  "path": "potions.invisibility",
+  "group": "potions",
+  "type": "CHOICE",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "drink invisibility potions as a fight buff: never (only for /pvpbot hide), ambush (from far off, unseen), always",
+  "default": "never",
+  "options": [
+   "never",
+   "ambush",
+   "always"
+  ]
+ },
+ {
+  "key": "invis-strip-armour",
+  "path": "potions.invis-strip-armour",
+  "group": "potions",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "help": "while invisible for a fight, take the armour off piece by piece (it shows on an invisible player) and put it back on when close or hurt",
+  "default": false
+ }
+]
