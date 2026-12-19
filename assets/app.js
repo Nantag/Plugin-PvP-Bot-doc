@@ -277,13 +277,13 @@
   if (picker) {
     var pick = { ed: "paper", mc: "26.2" };
     var files = {
-      paper: function (v) { return "PvpBot-3.0.1-" + v + ".jar"; },
-      spigot: function (v) { return "PvpBot-Spigot-3.0.1-" + v + ".jar"; },
-      fabric: function (v) { return v === "26.2" ? "PvpBot-Fabric-3.0.1.jar" : "PvpBot-Fabric-3.0.1+" + v + ".jar"; }
+      paper: function (v) { return "PvpBot-4.0.0-" + v + ".jar"; },
+      spigot: function (v) { return "PvpBot-Spigot-4.0.0-" + v + ".jar"; },
+      fabric: function (v) { return "PvpBot-Fabric-4.0.0-" + v + ".jar"; }
     };
     var notes = {
       paper: ["Drop it in <code>plugins/</code> and restart.", "The full feature set: every system on this site.", "Java 25 (Java 21 for 1.21.11)."],
-      spigot: ["Drop it in <code>plugins/</code> and restart.", "The same bots without the Paper-only extras.", "See <a href=\"spigot.html\">Spigot edition</a> for what differs."],
+      spigot: ["Drop it in <code>plugins/</code> and restart.", "The same bots and features; no usage tooltips while typing commands.", "See <a href=\"spigot.html\">Spigot edition</a> for what differs."],
       fabric: ["Beta: expect bugs, and report them.", "Put it in <code>mods/</code> with Fabric API.", "Works on a dedicated server and in singleplayer or LAN.", "See <a href=\"fabric.html\">Fabric edition</a>."]
     };
     var versions = { paper: ["1.21.11", "26.2", "26.3", "26.4"], spigot: ["1.21.11", "26.2", "26.3"], fabric: ["1.21.11", "26.2", "26.3", "26.4"] };
