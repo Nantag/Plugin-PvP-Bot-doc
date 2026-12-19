@@ -256,3 +256,7 @@ body.has-live .live.min ~ .fx-top, body.has-live.live-min .fx-top { right: 288px
 .lw b { text-align: right; }
 .stats.live-page { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .live.min { width: 252px; }
+.live-weapons.cmds .lw { grid-template-columns: 0 minmax(150px, 230px) 1fr 56px; }
+.live-weapons.cmds { max-width: 640px; }
+.lw-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 760px) { .stats.live-page { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

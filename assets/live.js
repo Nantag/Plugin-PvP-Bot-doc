@@ -159,4 +159,26 @@
   }
   setInterval(function () { if (ws && ws.readyState === 1) ws.send("ping"); }, 25000);
   connect();
+
+  // ---- the all-time totals and command counts (telemetry page only) ----------------------------------
+  function bars(box, rows, icon) {
+    if (!box) return;
+    var max = rows.length ? rows[0][1] : 1;
+    box.innerHTML = rows.length ? rows.map(function (r) {
+      return '<div class="lw">' + (icon ? svg("other") : "<span></span>") + '<span class="lw-n" title="' + esc(r[0]) + '">' + esc(r[0]) +
+        '</span><span class="lw-bar"><i style="width:' + Math.max(4, Math.round(r[1] / max * 100)) + '%"></i></span><b>' + fmt(r[1]) + "</b></div>";
+    }).join("") : '<p class="live-empty">Nothing yet.</p>';
+  }
+  function summary() {
+    fetch(BASE + "/v1/summary", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      document.querySelectorAll("[data-sum]").forEach(function (el) {
+        var v = d[el.getAttribute("data-sum")];
+        if (typeof v === "number") el.textContent = fmt(Math.round(v));
+      });
+      var mv = d.minecraftVersions || {};
+      bars(document.getElementById("sum-versions"), Object.keys(mv).map(function (k) { return [k, mv[k]]; }).sort(function (a, b) { return b[1] - a[1]; }));
+      bars(document.getElementById("sum-commands"), (d.commands || []).slice(0, 15).map(function (c) { return ["/" + c.name, c.count]; }));
+    }).catch(function () {});
+  }
+  if (document.querySelector("[data-sum]")) { summary(); setInterval(summary, 30000); }
 })();
