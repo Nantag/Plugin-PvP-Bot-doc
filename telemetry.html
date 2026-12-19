@@ -12,8 +12,8 @@
 <meta property="og:title" content="Live stats and telemetry · PvpBot docs">
 <meta property="og:description" content="The kill feed on the side of every page is real: fights from servers running PvpBot, as they happen. Here is what PvpBot sends for it, and how to turn it off.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261219k">
-<link rel="stylesheet" href="assets/fx.css?v=20261219k">
+<link rel="stylesheet" href="assets/style.css?v=20261219m">
+<link rel="stylesheet" href="assets/fx.css?v=20261219m">
 <script>var t='dark';try{t=localStorage.getItem('pvpbot-theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 </head>
 <body>
@@ -74,43 +74,7 @@
 <main class="content">
 <article>
 <div class="crumb">Help</div><h1>Live stats and telemetry</h1><p class="lead">The kill feed on the side of every page is real: fights from servers running PvpBot, as they happen. Here is what PvpBot sends for it, and how to turn it off.</p>
-<h2 id="right-now">Right now<a class="anchor" href="#right-now" aria-hidden="true">#</a></h2>
-<div class="stats live-page">
-<div class="stat"><b data-live="servers">–</b><span>servers online</span></div>
-<div class="stat"><b data-live="bots">–</b><span>bots online</span></div>
-<div class="stat"><b data-live="players">–</b><span>players fighting them</span></div>
-<div class="stat"><b data-live="killsToday">–</b><span>kills today</span></div>
-<div class="stat"><b data-live="killsTotal">–</b><span>kills counted</span></div>
-<div class="stat"><b data-live="peakBots">–</b><span>most bots at once</span></div>
-</div>
-<p>Editions online: <span id="live-editions">–</span></p>
-
-<h3 id="how-bots-killed-today">How bots killed today<a class="anchor" href="#how-bots-killed-today" aria-hidden="true">#</a></h3>
-<div class="live-weapons" id="live-weapons"><p class="live-empty">Loading…</p></div>
-
-<h2 id="all-time">All time<a class="anchor" href="#all-time" aria-hidden="true">#</a></h2>
-<div class="stats live-page">
-<div class="stat"><b data-sum="uniqueServers">–</b><span>servers ever</span></div>
-<div class="stat"><b data-sum="botsSpawned">–</b><span>bots spawned</span></div>
-<div class="stat"><b data-sum="botsKilled">–</b><span>kills by bots</span></div>
-<div class="stat"><b data-sum="botsDied">–</b><span>bot deaths</span></div>
-<div class="stat"><b data-sum="damageDealt">–</b><span>damage dealt by bots</span></div>
-<div class="stat"><b data-sum="damageReceived">–</b><span>damage taken by bots</span></div>
-<div class="stat"><b data-sum="totemsUsed">–</b><span>totems popped</span></div>
-<div class="stat"><b data-sum="smashAttacks">–</b><span>mace smashes</span></div>
-<div class="stat"><b data-sum="cobwebsPlaced">–</b><span>cobwebs placed</span></div>
-<div class="stat"><b data-sum="goldenApples">–</b><span>golden apples eaten</span></div>
-<div class="stat"><b data-sum="enchantedGoldenApples">–</b><span>enchanted golden apples</span></div>
-<div class="stat"><b data-sum="potionsUsed">–</b><span>potions used</span></div>
-<div class="stat"><b data-sum="factionsCreated">–</b><span>factions created</span></div>
-<div class="stat"><b data-sum="peakServersOnline">–</b><span>most servers at once</span></div>
-</div>
-
-<h3 id="minecraft-versions-online">Minecraft versions online<a class="anchor" href="#minecraft-versions-online" aria-hidden="true">#</a></h3>
-<div class="live-weapons" id="sum-versions"><p class="live-empty">Loading…</p></div>
-
-<h3 id="most-used-commands">Most used commands<a class="anchor" href="#most-used-commands" aria-hidden="true">#</a></h3>
-<div class="live-weapons cmds" id="sum-commands"><p class="live-empty">Loading…</p></div>
+<div id="dash" class="dash"><p class="live-empty">Loading the live stats…</p></div>
 
 <h2 id="what-pvpbot-sends">What PvpBot sends<a class="anchor" href="#what-pvpbot-sends" aria-hidden="true">#</a></h2>
 <p>Every 30 seconds, a server with telemetry on sends one small report:</p>
@@ -142,14 +106,15 @@
 <nav class="pager"><a class="prev" href="fabric.html"><small>← Previous</small>Fabric edition</a><a class="next" href="benchmarks.html"><small>Next →</small>Benchmarks</a></nav>
 <footer class="foot"><span>PvpBot · Paper, Spigot and Fabric · 1.21.11, 26.2, 26.3, 26.4</span><a href="https://modrinth.com/plugin/pvp-bot-plugin-pvpbp">Modrinth</a><a href="https://github.com/Nantag/Plugin-PvP-Bot-doc">Edit these docs on GitHub</a></footer>
 </main>
-<aside class="toc"><h5>On this page</h5><a href="#right-now">Right now</a><a href="#how-bots-killed-today" class="sub">How bots killed today</a><a href="#all-time">All time</a><a href="#minecraft-versions-online" class="sub">Minecraft versions online</a><a href="#most-used-commands" class="sub">Most used commands</a><a href="#what-pvpbot-sends">What PvpBot sends</a><a href="#what-it-never-sends">What it never sends</a><a href="#turning-it-off">Turning it off</a></aside>
+<aside class="toc"><h5>On this page</h5><a href="#what-pvpbot-sends">What PvpBot sends</a><a href="#what-it-never-sends">What it never sends</a><a href="#turning-it-off">Turning it off</a></aside>
 </div>
-<script src="assets/search-index.js?v=20261219k"></script>
-<script src="assets/data.js?v=20261219k"></script>
-<script src="assets/app.js?v=20261219k"></script>
-<script src="assets/fx.js?v=20261219k"></script>
-<script src="assets/news.js?v=20261219k"></script>
+<script src="assets/search-index.js?v=20261219m"></script>
+<script src="assets/data.js?v=20261219m"></script>
+<script src="assets/app.js?v=20261219m"></script>
+<script src="assets/fx.js?v=20261219m"></script>
+<script src="assets/news.js?v=20261219m"></script>
 <script>window.PVPBOT_TELEMETRY = "https://pvpbot-telemetry.nantag.workers.dev";</script>
-<script src="assets/live.js?v=20261219k"></script>
+<script src="assets/live.js?v=20261219m"></script>
+<script src="assets/dash.js?v=20261219m"></script>
 </body>
 </html>

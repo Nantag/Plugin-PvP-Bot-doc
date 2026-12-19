@@ -286,12 +286,13 @@ def page_html(p, pages, body, toc):
 <script src="assets/news.js?v={VERSION}"></script>
 <script>window.PVPBOT_TELEMETRY = {json.dumps(TELEMETRY)};</script>
 <script src="assets/live.js?v={VERSION}"></script>
+<script src="assets/dash.js?v={VERSION}"></script>
 </body>
 </html>
 """
 
 
-VERSION = "20261219k"
+VERSION = "20261219m"
 # The telemetry Worker (pvpbot-telemetry). Blank: no live panel, the hero keeps its made-up feed.
 TELEMETRY = "https://pvpbot-telemetry.nantag.workers.dev"
 

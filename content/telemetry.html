@@ -6,43 +6,7 @@ new: true
 lead: The kill feed on the side of every page is real: fights from servers running PvpBot, as they happen. Here is what PvpBot sends for it, and how to turn it off.
 ---
 
-<h2>Right now</h2>
-<div class="stats live-page">
-<div class="stat"><b data-live="servers">–</b><span>servers online</span></div>
-<div class="stat"><b data-live="bots">–</b><span>bots online</span></div>
-<div class="stat"><b data-live="players">–</b><span>players fighting them</span></div>
-<div class="stat"><b data-live="killsToday">–</b><span>kills today</span></div>
-<div class="stat"><b data-live="killsTotal">–</b><span>kills counted</span></div>
-<div class="stat"><b data-live="peakBots">–</b><span>most bots at once</span></div>
-</div>
-<p>Editions online: <span id="live-editions">–</span></p>
-
-<h3>How bots killed today</h3>
-<div class="live-weapons" id="live-weapons"><p class="live-empty">Loading…</p></div>
-
-<h2>All time</h2>
-<div class="stats live-page">
-<div class="stat"><b data-sum="uniqueServers">–</b><span>servers ever</span></div>
-<div class="stat"><b data-sum="botsSpawned">–</b><span>bots spawned</span></div>
-<div class="stat"><b data-sum="botsKilled">–</b><span>kills by bots</span></div>
-<div class="stat"><b data-sum="botsDied">–</b><span>bot deaths</span></div>
-<div class="stat"><b data-sum="damageDealt">–</b><span>damage dealt by bots</span></div>
-<div class="stat"><b data-sum="damageReceived">–</b><span>damage taken by bots</span></div>
-<div class="stat"><b data-sum="totemsUsed">–</b><span>totems popped</span></div>
-<div class="stat"><b data-sum="smashAttacks">–</b><span>mace smashes</span></div>
-<div class="stat"><b data-sum="cobwebsPlaced">–</b><span>cobwebs placed</span></div>
-<div class="stat"><b data-sum="goldenApples">–</b><span>golden apples eaten</span></div>
-<div class="stat"><b data-sum="enchantedGoldenApples">–</b><span>enchanted golden apples</span></div>
-<div class="stat"><b data-sum="potionsUsed">–</b><span>potions used</span></div>
-<div class="stat"><b data-sum="factionsCreated">–</b><span>factions created</span></div>
-<div class="stat"><b data-sum="peakServersOnline">–</b><span>most servers at once</span></div>
-</div>
-
-<h3>Minecraft versions online</h3>
-<div class="live-weapons" id="sum-versions"><p class="live-empty">Loading…</p></div>
-
-<h3>Most used commands</h3>
-<div class="live-weapons cmds" id="sum-commands"><p class="live-empty">Loading…</p></div>
+<div id="dash" class="dash"><p class="live-empty">Loading the live stats…</p></div>
 
 <h2>What PvpBot sends</h2>
 <p>Every 30 seconds, a server with telemetry on sends one small report:</p>

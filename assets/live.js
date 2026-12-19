@@ -12,6 +12,7 @@
   if (local) { try { BASE = sessionStorage.getItem("pvpbot-live-url") || ""; } catch (e) {} }
   BASE = (BASE || window.PVPBOT_TELEMETRY || "").replace(/\/+$/, "");
   if (!BASE) return;
+  window.PVPBOT_BASE = BASE;
 
   var ICON = {
     sword: '<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4"/>',
@@ -32,6 +33,7 @@
     magic: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
     other: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>'
   };
+  window.PVPBOT_ICONS = ICON;
   function svg(w) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="' + w + '">' + (ICON[w] || ICON.other) + "</svg>";
   }
@@ -82,6 +84,7 @@
       '<span class="live-ago" data-at="' + k.at + '">' + ago(k.at) + "</span>";
     list.insertBefore(row, list.firstChild);
     rows.unshift(row);
+    if (fresh) { try { window.dispatchEvent(new CustomEvent("pvpbot-kill", { detail: k })); } catch (e) {} }
     while (rows.length > 8) rows.pop().remove();
     if (fresh) heroKill(k);
   }
@@ -104,6 +107,7 @@
 
   function showStats(s) {
     if (!s) return;
+    try { window.dispatchEvent(new CustomEvent("pvpbot-stats", { detail: s })); } catch (e) {}
     panel.classList.remove("off");
     panel.querySelector(".live-n").textContent = plural(s.servers, "server") + " · " + plural(s.bots, "bot");
     document.querySelectorAll("[data-live]").forEach(function (el) {
