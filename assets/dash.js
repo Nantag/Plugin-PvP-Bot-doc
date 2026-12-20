@@ -89,6 +89,7 @@
   // ---- live numbers (pushed by live.js) ----------------------------------------------------------
   var last = null;
   function live(s) {
+    if (!s || typeof s.servers !== "number") return;
     last = s;
     [["servers", s.servers], ["bots", s.bots], ["players", s.players], ["killsToday", s.killsToday]].forEach(function (p) {
       roll(root.querySelector('.d-big[data-k="' + p[0] + '"] b'), p[1], "live-" + p[0], true);
@@ -154,6 +155,7 @@
     attack: "#ff8a3d", remove: "#8a889c", removeall: "#8a889c", job: "#c9a27a", crowd: "#f06fb0", overfaction: "#ff9a8a" };
   function famOf(name) { return name.split(" ")[1] || name; }
   function summary(d) {
+    if (!d || typeof d.uniqueServers !== "number") return;
     sum = d;
     root.querySelectorAll("[data-sum]").forEach(function (el) { roll(el, d[el.getAttribute("data-sum")] || 0, "sum-" + el.getAttribute("data-sum"), true); });
     tug($("#d-kd"), d.botsKilled || 0, d.botsDied || 0, "Kills by bots", "Bot deaths", "K/D");
@@ -310,7 +312,7 @@
     fetch(BASE + path, { cache: "no-store" }).then(function (r) { return r.json(); }).then(then).catch(function () {});
   }
   function loadSummary() { get("/v1/summary", summary); }
-  function loadHistory() { get("/v1/history", function (h) { hist = h; draw(); }); }
+  function loadHistory() { get("/v1/history", function (h) { if (h && h.minute) { hist = h; draw(); } }); }
   function loadStats() { get("/v1/stats", live); }
   loadSummary(); loadHistory(); loadStats();
   setInterval(loadSummary, 30000);

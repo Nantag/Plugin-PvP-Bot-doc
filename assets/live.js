@@ -106,7 +106,7 @@
   }
 
   function showStats(s) {
-    if (!s) return;
+    if (!s || typeof s.servers !== "number") return;
     try { window.dispatchEvent(new CustomEvent("pvpbot-stats", { detail: s })); } catch (e) {}
     panel.classList.remove("off");
     panel.querySelector(".live-n").textContent = plural(s.servers, "server") + " · " + plural(s.bots, "bot");
