@@ -12,8 +12,8 @@
 <meta property="og:title" content="Live stats and telemetry · PvpBot docs">
 <meta property="og:description" content="The kill feed on the side of every page is real: fights from servers running PvpBot, as they happen. Here is what PvpBot sends for it, and how to turn it off.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261219m">
-<link rel="stylesheet" href="assets/fx.css?v=20261219m">
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
+<link rel="stylesheet" href="assets/fx.css?v=20261220a">
 <script>var t='dark';try{t=localStorage.getItem('pvpbot-theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)</script>
 </head>
 <body>
@@ -77,7 +77,7 @@
 <div id="dash" class="dash"><p class="live-empty">Loading the live stats…</p></div>
 
 <h2 id="what-pvpbot-sends">What PvpBot sends<a class="anchor" href="#what-pvpbot-sends" aria-hidden="true">#</a></h2>
-<p>Every 30 seconds, a server with telemetry on sends one small report:</p>
+<p>Every 2 minutes, a server with telemetry on sends one small report (every 30 seconds before 4.0.1):</p>
 <ul>
 <li><b>A random install id.</b> Made up the first time PvpBot starts and kept in <code>plugins/PvpBot/telemetry-id.txt</code>, so one server isn't counted twice. Delete the file for a new one.</li>
 <li><b>The edition and versions:</b> Paper, Spigot or Fabric, the Minecraft version and the PvpBot version.</li>
@@ -108,13 +108,13 @@
 </main>
 <aside class="toc"><h5>On this page</h5><a href="#what-pvpbot-sends">What PvpBot sends</a><a href="#what-it-never-sends">What it never sends</a><a href="#turning-it-off">Turning it off</a></aside>
 </div>
-<script src="assets/search-index.js?v=20261219m"></script>
-<script src="assets/data.js?v=20261219m"></script>
-<script src="assets/app.js?v=20261219m"></script>
-<script src="assets/fx.js?v=20261219m"></script>
-<script src="assets/news.js?v=20261219m"></script>
+<script src="assets/search-index.js?v=20261220a"></script>
+<script src="assets/data.js?v=20261220a"></script>
+<script src="assets/app.js?v=20261220a"></script>
+<script src="assets/fx.js?v=20261220a"></script>
+<script src="assets/news.js?v=20261220a"></script>
 <script>window.PVPBOT_TELEMETRY = "https://pvpbot-telemetry.nantag.workers.dev";</script>
-<script src="assets/live.js?v=20261219m"></script>
-<script src="assets/dash.js?v=20261219m"></script>
+<script src="assets/live.js?v=20261220a"></script>
+<script src="assets/dash.js?v=20261220a"></script>
 </body>
 </html>

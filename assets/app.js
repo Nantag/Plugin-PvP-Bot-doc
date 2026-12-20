@@ -277,9 +277,9 @@
   if (picker) {
     var pick = { ed: "paper", mc: "26.2" };
     var files = {
-      paper: function (v) { return "PvpBot-4.0.0-" + v + ".jar"; },
-      spigot: function (v) { return "PvpBot-Spigot-4.0.0-" + v + ".jar"; },
-      fabric: function (v) { return "PvpBot-Fabric-4.0.0-" + v + ".jar"; }
+      paper: function (v) { return "PvpBot-4.0.1-" + v + ".jar"; },
+      spigot: function (v) { return "PvpBot-Spigot-4.0.1-" + v + ".jar"; },
+      fabric: function (v) { return "PvpBot-Fabric-4.0.1-" + v + ".jar"; }
     };
     var notes = {
       paper: ["Drop it in <code>plugins/</code> and restart.", "The full feature set: every system on this site.", "Java 25 (Java 21 for 1.21.11)."],
