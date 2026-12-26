@@ -133,7 +133,8 @@
     { t: "page", title: "Config builder", sub: "Settings to /pvpbot set lines", url: "config-builder.html" },
     { t: "page", title: "Troubleshooting", sub: "Immortal, stuck or passive bots", url: "troubleshooting.html" },
     { t: "page", title: "What's new", sub: "The changelog", url: "whats-new.html" },
-    { t: "page", title: "Next update", sub: "Finished, not released yet", url: "next-update.html" }
+    { t: "page", title: "Next update", sub: "Finished, not released yet", url: "next-update.html" },
+    { t: "page", title: "Progress map", sub: "What's out, what's next, what's missing", url: "progress.html" }
   ];
   function palSearch(q) {
     var terms = norm(q).split(/\s+/).filter(Boolean);

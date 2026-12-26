@@ -216,6 +216,8 @@ def sidebar(pages, current):
             label = "Not released yet" if p["slug"] == "next-update" else "New in 4.0.0"
             dot = f'<span class="new" title="{label}"></span>' if p["new"] else ""
             out.append(f'<a href="{p["url"]}"{cls}>{html.escape(p["title"])}{dot}</a>')
+            if p["slug"] == "next-update":  # not one of these pages: pvpbot-progress builds it, see README
+                out.append('<a href="progress.html">Progress map</a>')
     return "\n".join(out)
 
 
@@ -307,7 +309,7 @@ def page_html(p, pages, body, toc):
 """
 
 
-VERSION = "20261226a"
+VERSION = "20261226b"
 # The telemetry Worker (pvpbot-telemetry). Blank: no live panel, the hero keeps its made-up feed.
 TELEMETRY = "https://pvpbot-telemetry.nantag.workers.dev"
 
@@ -352,6 +354,8 @@ def main():
             title = strip_tags(re.sub(r'<a class="anchor".*?</a>', "", parts[j]))
             text = strip_tags(parts[j + 1] if j + 1 < len(parts) else "")[:900]
             index.append({"title": title, "page": p["title"], "url": f'{p["url"]}#{hid}', "text": text})
+    index.append({"title": "Progress map", "page": "Getting started", "url": "progress.html",
+                  "text": "Every feature on one map with clips from the game: released, in the next update, needs more work, not started. Roadmap."})
     (ROOT / "assets" / "search-index.js").write_text(
         "window.PVPBOT_INDEX = " + json.dumps(index, ensure_ascii=False) + ";\n", encoding="utf-8")
     print(f"{len(pages)} pages, {len(index)} search entries.")

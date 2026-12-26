@@ -15,6 +15,7 @@ and GitHub Pages serves it as is.
 | `content/data/settings-soon.json` | Settings that are finished but not on Modrinth yet, shown on Next update with `{{settings:soon-<group>}}`. On release, move them into `settings-schema.json`, and empty `SOON_COMMANDS` in `build.py`. |
 | `assets/` | Styles, the script (theme, menu, search) and the generated search index. Type is IBM Plex Sans and Mono, from Google Fonts. |
 | `build.py` | The generator. |
+| `progress.html`, `assets/progress/` | The progress map. Built from the PvpBot source repo (`pvpbot-progress`), not by `build.py`. |
 | `*.html` at the root | The generated pages GitHub Pages publishes. Don't edit them by hand. |
 
 ## Editing the wiki
