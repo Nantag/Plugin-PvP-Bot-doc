@@ -132,7 +132,8 @@
     { t: "page", title: "Command explorer", sub: "Every command, searchable", url: "command-explorer.html" },
     { t: "page", title: "Config builder", sub: "Settings to /pvpbot set lines", url: "config-builder.html" },
     { t: "page", title: "Troubleshooting", sub: "Immortal, stuck or passive bots", url: "troubleshooting.html" },
-    { t: "page", title: "What's new", sub: "The changelog", url: "whats-new.html" }
+    { t: "page", title: "What's new", sub: "The changelog", url: "whats-new.html" },
+    { t: "page", title: "Next update", sub: "Finished, not released yet", url: "next-update.html" }
   ];
   function palSearch(q) {
     var terms = norm(q).split(/\s+/).filter(Boolean);
@@ -154,11 +155,11 @@
     });
     DATA.commands.forEach(function (c) {
       var s = score(c.usage, c.desc + " " + c.group);
-      if (s) out.push({ t: "cmd", title: c.usage, sub: c.desc, next: c.next, s: s });
+      if (s) out.push({ t: "cmd", title: c.usage, sub: c.desc, next: c.next, soon: c.soon, s: s });
     });
     DATA.settings.forEach(function (st) {
       var s = score(st.key, st.desc + " " + st.group);
-      if (s) out.push({ t: "set", title: st.key, sub: st.desc, next: st.next, key: st.key, s: s });
+      if (s) out.push({ t: "set", title: st.key, sub: st.desc, next: st.next, soon: st.soon, key: st.key, s: s });
     });
     out.sort(function (a, b) { return b.s - a.s; });
     var seen = {}, res = [], per = { page: 0, cmd: 0, set: 0 };
@@ -191,7 +192,7 @@
       html += '<button type="button" class="pal-item" data-i="' + i + '"><span class="pal-ic">' + ICON[r.t] + "</span>" +
         '<span class="pal-t"><span class="pal-title' + (r.t !== "page" ? " mono" : "") + '">' + esc(r.title) + "</span>" +
         (r.sub ? '<span class="pal-sub">' + esc(r.sub) + "</span>" : "") + "</span>" +
-        (r.next ? '<span class="badge">Next</span>' : "") + '<span class="pal-go">' + HINT[r.t] + " ↵</span></button>";
+        (r.soon ? '<span class="badge">Next update</span>' : r.next ? '<span class="badge">4.0.0</span>' : "") + '<span class="pal-go">' + HINT[r.t] + " ↵</span></button>";
     });
     palList.innerHTML = html;
     palList.querySelectorAll(".pal-item").forEach(function (b) {

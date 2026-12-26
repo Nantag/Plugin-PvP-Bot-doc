@@ -125,6 +125,8 @@
 /pvpbot resetattr <player|bot>	attributes back to vanilla
 /pvpbot mount <bots> <horse|camel|happy_ghast|off> [armor=<tier>] [color=<coat>] [harness=<colour>]	a ready mount under each bot (or off); horse armour, coat, ghast harness
 /pvpbot control <bot> forward|back|left|right [seconds] | stop | jump [hold|off] | sneak|sprint [on|off]	drive a bot by hand, its AI set aside: walk, jump, sneak, sprint
+/pvpbot possess <bot>	become the bot and play it yourself: its name, skin, items, health, place
+/pvpbot unpossess [player]	be yourself again; the bot carries on from there
 /pvpbot control <bot> look <yaw> <pitch> | look at <player|x y z> | turn <degrees>	where a controlled bot looks
 /pvpbot control <bot> attack [once|hold [ticks]|stop] | use [once|hold|stop] | slot <1-9> | drop [all]	a controlled bot's hands: swing at what it looks at, use the held item
 /pvpbot control <bot> info | release	what it's holding down; give it back to its own AI

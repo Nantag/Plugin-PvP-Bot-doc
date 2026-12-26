@@ -1,0 +1,22 @@
+[
+ {
+  "key": "async-paths",
+  "path": "general.async-paths",
+  "group": "general",
+  "help": "routes are planned off the main thread, with jumps, ladders, swimming, bridges and towers as part of them. Off = the old pathfinding",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "default": true
+ },
+ {
+  "key": "job-chat",
+  "path": "building.job-chat",
+  "group": "building",
+  "help": "bots on a building job talk it over in chat: who takes which side, what is missing, what they can't reach",
+  "type": "BOOL",
+  "min": "0.0",
+  "max": "0.0",
+  "default": true
+ }
+]

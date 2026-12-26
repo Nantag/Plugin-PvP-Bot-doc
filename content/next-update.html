@@ -1,0 +1,83 @@
+---
+title: Next update
+section: Getting started
+order: 27
+new: true
+lead: What's finished but not on Modrinth yet: smoother big fights, new pathfinding, build crews that talk, and playing a bot yourself.
+---
+<p class="status"><a class="badge" href="next-update.html">Unreleased</a> None of this is in the 4.0.1 build on Modrinth.
+It ships as PvpBot 4.1 for Paper, Spigot and Fabric. No setting changes its meaning, and the rest of this wiki describes
+4.0.1.</p>
+
+<h2>Smoother with crowds</h2>
+<p>Spawning a lot of bots, giving <code>all</code> of them an order and starting a big fight used to freeze the server.
+We recorded a real session that lagged, then replayed the same commands with 500 bots on normal terrain:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>500 bots</th><th>4.0.1</th><th>Next update</th></tr></thead>
+<tbody>
+<tr><td>Spawning the first 250</td><td>23 s</td><td>9 s</td></tr>
+<tr><td>Spawning 250 more</td><td>41 s</td><td>6 s</td></tr>
+<tr><td>Longest freeze when all of them join a faction</td><td>about 6 s</td><td>0.12 s</td></tr>
+<tr><td>Average tick after giving everyone a kit</td><td>235 ms</td><td>30 ms</td></tr>
+<tr><td>Average tick while they all fight, no player close</td><td>344–410 ms</td><td>58–72 ms</td></tr>
+</tbody></table></div>
+<p>A tick has 50 ms to work with, so 500 bots fighting at once still run a little under 20 TPS. Bots near a player think
+every tick, so a fight that size right around you costs more: 86–100 ms. This is one PC running Paper 26.2 with only a few
+other plugins, so expect different numbers on yours.</p>
+<p>On Paper, a crowd of bots standing together also counts as one player for mob spawning, so far fewer mobs gather around
+a big fight.</p>
+
+<h2>New pathfinding</h2>
+<p>Bots now plan the whole way before they set off, and the planning no longer runs on the server's main thread. Jumps,
+ladders, swimming and, for bots carrying blocks, bridges and towers are part of the route instead of something they try
+once they're stuck. They also look before they hop and stop at an edge.</p>
+<p>On ten obstacle courses, 39 of 40 bots arrived. In 4.0.1 it was 25 of 40. Now and then one still falls off while
+bridging.</p>
+<p>It's on by default. <code>/pvpbot set async-paths false</code> goes back to the old pathfinding.</p>
+
+<h2>Building like people</h2>
+<p>Bots that bridge or tower up now sneak, turn round, place blocks at a player's speed and pause now and then.</p>
+<p>A crew on a <a href="jobs.html">schematic</a> works together:</p>
+<ul>
+  <li>They split the build up and say in chat who takes which part.</li>
+  <li>They share blocks and ask each other to move out of the way.</li>
+  <li>When one can't reach a block, another tries it.</li>
+  <li>Scaffolding goes up only where it's needed and comes down afterwards.</li>
+</ul>
+<p>Pick how fast they work with <code>pace=</code>. <code>/pvpbot job list</code> now shows what each bot is doing, and
+<code>/pvpbot set job-chat false</code> keeps them quiet.</p>
+<pre><code>/pvpbot job build &lt;file&gt; &lt;bots&gt; [rotate=0|90|180|270] [mode=supplied|survival] [pace=slow|normal|fast] [at=x,y,z]</code></pre>
+
+<h2>Play a bot yourself</h2>
+<p><code>/pvpbot possess</code> turns you into a bot. You get its name, skin, place, health, food, XP, effects, items,
+ender chest and faction, and play it with your own client, so there's no extra delay. <code>/pvpbot unpossess</code> makes
+you yourself again, with everything you had, and the bot carries on from where you left it.</p>
+<pre><code>/pvpbot possess &lt;bot&gt;
+/pvpbot unpossess [player]</code></pre>
+<ul>
+  <li><strong>If you die as the bot</strong>, the bot dies and drops its things. You are yourself again with yours.</li>
+  <li><strong>If you quit, or the server stops or crashes</strong>, you come back as yourself. Your things are saved to
+  disk before anything changes.</li>
+  <li><strong>One player per bot.</strong> Possessing another bot while you play one switches over.</li>
+  <li><strong>Your account stays yours</strong>: permissions, op, statistics and advancements are still your own.</li>
+  <li><strong>If you're vanished</strong>, unvanish first. Vanish plugins would keep hiding you, whatever name you
+  wear.</li>
+</ul>
+<div class="callout">Paper and Fabric only, including singleplayer on Fabric. On Spigot the command just says it needs
+Paper.</div>
+
+<h2>Bots keep their things after a restart</h2>
+<p>With <code>bots-relog</code> on, bots now come back with what they had: items, armour, ender chest, health, food, XP,
+effects and mount. Since Minecraft 1.21.9 they came back without it. A bot killed as the server stops stays dead.</p>
+
+<h2>Bandit kits included</h2>
+<p>The bandit <a href="scripts.html">scripts</a> now work on a fresh server. The kits they use, <code>low_bandit</code>,
+<code>bandit</code> and <code>high_bandit</code>, are made on the first start and never overwritten after that. On a new
+install, bandits also get 40 outlaw names instead of <code>bandit1</code> to <code>bandit50</code>.</p>
+
+<h2>Fixed on Fabric</h2>
+<p>The built-in list of random skins is found again.</p>
+
+<h2>New settings</h2>
+{{settings:soon-general}}
+{{settings:soon-building}}

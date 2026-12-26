@@ -92,6 +92,15 @@ def strip_tags(s):
 
 # ---- the settings tables ------------------------------------------------------------------------
 
+# Commands (first word) that aren't in the build on Modrinth yet. Empty this on release.
+SOON_COMMANDS = {"possess", "unpossess"}
+
+
+def soon_settings():
+    path = CONTENT / "data" / "settings-soon.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
 def settings_tables():
     schema = json.loads((CONTENT / "data" / "settings-schema.json").read_text(encoding="utf-8"))
     described = json.loads((CONTENT / "data" / "settings-text.json").read_text(encoding="utf-8"))
@@ -122,6 +131,10 @@ def settings_tables():
     nxt = CONTENT / "data" / "settings-next.json"
     for e in (json.loads(nxt.read_text(encoding="utf-8")) if nxt.exists() else []):
         groups.setdefault("next-" + e["group"], []).append(e)
+
+    # Finished but not released yet: {{settings:soon-<group>}} on the Next update page.
+    for e in soon_settings():
+        groups.setdefault("soon-" + e["group"], []).append(e)
 
     tables = {}
     for group, entries in groups.items():
@@ -167,7 +180,8 @@ def commands_data():
         usage, desc = line.split("\t", 1)
         words = usage.split()
         group = words[1] if len(words) > 1 and words[0] == "/pvpbot" else words[0].lstrip("/")
-        out.append({"usage": usage, "desc": desc, "group": group, "next": group not in released})
+        out.append({"usage": usage, "desc": desc, "group": group, "soon": group in SOON_COMMANDS,
+                    "next": group not in released and group not in SOON_COMMANDS})
     return out
 
 
@@ -178,13 +192,13 @@ def settings_data():
     nxt = CONTENT / "data" / "settings-next.json"
     nexts = json.loads(nxt.read_text(encoding="utf-8")) if nxt.exists() else []
     out = []
-    for e, is_next in [(e, False) for e in schema] + [(e, True) for e in nexts]:
+    for e, is_next, soon in [(e, False, False) for e in schema] + [(e, True, False) for e in nexts] + [(e, False, True) for e in soon_settings()]:
         d = e.get("default")
         if d is None:
             d = code_defaults.get(e["key"])
         desc = strip_tags(described.get(e["key"]) or (e["help"][:1].upper() + e["help"][1:]))
         out.append({"key": e["key"], "group": e["group"], "type": e["type"], "min": float(e["min"]), "max": float(e["max"]),
-                    "def": d, "options": e.get("options", []), "desc": desc, "next": is_next})
+                    "def": d, "options": e.get("options", []), "desc": desc, "next": is_next, "soon": soon})
     return out
 
 
@@ -199,7 +213,8 @@ def sidebar(pages, current):
         out.append(f"<h4>{html.escape(section)}</h4>")
         for p in items:
             cls = ' class="active"' if p is current else ""
-            dot = '<span class="new" title="New in 4.0.0"></span>' if p["new"] else ""
+            label = "Not released yet" if p["slug"] == "next-update" else "New in 4.0.0"
+            dot = f'<span class="new" title="{label}"></span>' if p["new"] else ""
             out.append(f'<a href="{p["url"]}"{cls}>{html.escape(p["title"])}{dot}</a>')
     return "\n".join(out)
 
@@ -292,7 +307,7 @@ def page_html(p, pages, body, toc):
 """
 
 
-VERSION = "20261220a"
+VERSION = "20261226a"
 # The telemetry Worker (pvpbot-telemetry). Blank: no live panel, the hero keeps its made-up feed.
 TELEMETRY = "https://pvpbot-telemetry.nantag.workers.dev"
 
@@ -301,7 +316,7 @@ def main():
     pages = [parse(f) for f in sorted(CONTENT.glob("*.html"))]
     cmds = commands_data()
     sets = settings_data()
-    stats = {"settings": str(len(sets)), "commands": str(len(cmds)), "techniques": "27", "versions": "4", "editions": "3"}
+    stats = {"settings": str(sum(not s["soon"] for s in sets)), "commands": str(sum(not c["soon"] for c in cmds)), "techniques": "27", "versions": "4", "editions": "3"}
     (ROOT / "assets" / "data.js").write_text("window.PVPBOT_DATA = " + json.dumps({"commands": cmds, "settings": sets}, ensure_ascii=False)
                                              + ";\n", encoding="utf-8")
     pages.sort(key=lambda p: (SECTIONS.index(p["section"]) if p["section"] in SECTIONS else 99, p["order"], p["title"]))

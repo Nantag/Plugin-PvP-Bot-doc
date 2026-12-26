@@ -311,9 +311,10 @@
   if (ct) {
     var groups = [];
     DATA.commands.forEach(function (c) { if (groups.indexOf(c.group) < 0) groups.push(c.group); });
-    var state = { q: "", g: "all", onlyNext: false };
+    var state = { q: "", g: "all", onlyNext: false, onlySoon: false };
     ct.innerHTML = '<div class="tool-bar"><input type="search" id="cmd-q" placeholder="Search commands, e.g. formation, kit, crowd" aria-label="Search commands">' +
-      '<label class="chip" id="cmd-next" role="button">New in 4.0.0</label><span class="tool-count" id="cmd-count"></span></div>' +
+      '<label class="chip" id="cmd-next" role="button">New in 4.0.0</label>' +
+      '<label class="chip" id="cmd-soon" role="button">Next update</label><span class="tool-count" id="cmd-count"></span></div>' +
       '<div class="chips" id="cmd-groups"></div><div class="cmd-list" id="cmd-list"></div>';
     var gbox = ct.querySelector("#cmd-groups");
     gbox.innerHTML = ['all'].concat(groups).map(function (g) { return '<span class="chip' + (g === "all" ? " on" : "") + '" data-g="' + g + '">' + g + "</span>"; }).join("");
@@ -325,7 +326,7 @@
       var terms = norm(state.q).split(/\s+/).filter(Boolean);
       var hits = DATA.commands.filter(function (c) {
         if (state.g !== "all" && c.group !== state.g) return false;
-        if (state.onlyNext && !c.next) return false;
+        if ((state.onlyNext || state.onlySoon) && !(state.onlyNext && c.next || state.onlySoon && c.soon)) return false;
         var hay = norm(c.usage + " " + c.desc);
         return terms.every(function (t) { return hay.indexOf(t) >= 0; });
       });
@@ -333,7 +334,7 @@
       list.innerHTML = hits.length ? hits.map(function (c, i) {
         return '<div class="cmd-item"><code>' + pretty(c.usage) + "</code>" +
           '<button class="btn small" type="button" data-i="' + DATA.commands.indexOf(c) + '">Copy</button>' +
-          "<p>" + esc(c.desc) + (c.next ? ' <a class="badge" href="v4.html">4.0.0</a>' : "") + "</p></div>";
+          "<p>" + esc(c.desc) + (c.next ? ' <a class="badge" href="v4.html">4.0.0</a>' : c.soon ? ' <a class="badge" href="next-update.html">Next update</a>' : "") + "</p></div>";
       }).join("") : '<div class="empty-note">No command matches. Try fewer words.</div>';
       list.querySelectorAll("button[data-i]").forEach(function (b) {
         b.addEventListener("click", function () { copyText(DATA.commands[+b.getAttribute("data-i")].usage, b); });
@@ -341,6 +342,7 @@
     };
     ct.querySelector("#cmd-q").addEventListener("input", function (e) { state.q = e.target.value; drawCmds(); });
     ct.querySelector("#cmd-next").addEventListener("click", function (e) { state.onlyNext = !state.onlyNext; e.target.classList.toggle("on", state.onlyNext); drawCmds(); });
+    ct.querySelector("#cmd-soon").addEventListener("click", function (e) { state.onlySoon = !state.onlySoon; e.target.classList.toggle("on", state.onlySoon); drawCmds(); });
     gbox.querySelectorAll(".chip").forEach(function (ch) {
       ch.addEventListener("click", function () {
         state.g = ch.getAttribute("data-g");
@@ -411,7 +413,7 @@
       clist.innerHTML = shown.length ? shown.map(function (s) {
         var range = s.type === "INT" || s.type === "DOUBLE" ? " · " + s.min + "–" + s.max : "";
         return '<div class="cfg-row' + (Object.prototype.hasOwnProperty.call(saved, s.key) ? " changed" : "") + '" data-k="' + s.key + '"><div><span class="k">' + esc(s.key) +
-          '</span><span class="g">' + esc(s.group) + range + "</span>" + (s.next ? ' <a class="badge" href="v4.html">4.0.0</a>' : "") +
+          '</span><span class="g">' + esc(s.group) + range + "</span>" + (s.next ? ' <a class="badge" href="v4.html">4.0.0</a>' : s.soon ? ' <a class="badge" href="next-update.html">Next update</a>' : "") +
           '<div class="d">' + esc(s.desc) + " <span style=\"color:var(--text-faint)\">Default: " + esc(fmt(s.def) || "—") + "</span></div></div>" + input(s) + "</div>";
       }).join("") + (hits.length > shown.length ? '<div class="empty-note">' + (hits.length - shown.length) + " more: search to narrow it down.</div>" : "")
         : '<div class="empty-note">No setting matches.</div>';
